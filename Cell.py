@@ -11,6 +11,7 @@ class Cell:
 
     def set_cell_value(self, value):
         # Setter for this cell's value
+        # comment
         pass
 
     def set_checked_value(self, value):
