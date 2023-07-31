@@ -1,6 +1,6 @@
 # Class board
 # Project 4
-# Author:
+# Members:
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects

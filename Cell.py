@@ -1,5 +1,6 @@
 # Project 4
 # Class Cell
+# Members:
 
 class Cell:
     def __init__(self, value, row, col, screen):
