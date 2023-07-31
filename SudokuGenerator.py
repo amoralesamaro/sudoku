@@ -1,5 +1,6 @@
 # SudokuGenerator
 # Project 4
+# Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 class SudokuGenerator:
     def __init__(self, row_length, removed_cells):
         pass

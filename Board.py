@@ -1,6 +1,6 @@
 # Class board
 # Project 4
-# Members:
+# Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects

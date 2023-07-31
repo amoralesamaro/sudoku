@@ -1,6 +1,6 @@
 # Project 4
 # Class Cell
-# Members:
+# Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 
 class Cell:
     # This class represents a single cell in the Sudoku board.
