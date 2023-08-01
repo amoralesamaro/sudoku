@@ -1,14 +1,19 @@
 # SudokuGenerator
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
+import pygame
+from Constants import *
+
+
 class SudokuGenerator:
     # This class generates a Sudoku - the puzzle as well as the solution
     def __init__(self, row_length, removed_cells):
+        self.row_length = row_length
+        self.removed_cells = removed_cells
         # Constructor for the SudokuGenerator class
         # For the purposes of this project
         # row_length is always 9
         # removed_cells could vary depending on the difficulty level chosen
-        pass
 
     def get_board(self):
         # Returns a 2D python list of numbers
