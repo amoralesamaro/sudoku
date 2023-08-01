@@ -1,6 +1,11 @@
 # Class board
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
+import pygame
+from Constants import *
+from Cell import Cell
+
+
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
@@ -8,7 +13,10 @@ class Board:
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
-        pass
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.difficulty = difficulty
 
     def draw(self):
         # Draws an outline of the Sudoku grid
