@@ -17,6 +17,7 @@ def draw_game_start(screen):
     # Image background
     screen.fill(BG_COLOR)
     # Initialize and draw the title of the game
+    # Welcome to Sudoku
     title_surface = start_title_font.render('Welcome to Sudoku', 0, LINE_COLOR)
     title_rectangle = title_surface.get_rect(
         center=(WIDTH // 2, HEIGHT // 2 - 150))
