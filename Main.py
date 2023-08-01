@@ -28,22 +28,27 @@ def draw_game_start(screen):
         center=(WIDTH // 2, HEIGHT - 450))
     screen.blit(title_surface, title_rectangle)
 
-    # Initiliaze buttons
+    # Initialize buttons
     # Initialize text first
-    easy_text = button_font.render('Easy', 0, (0, 0, 0))
-    medium_text = button_font.render('Medium', 0, (0, 0, 0))
-    hard_text = button_font.render('Hard', 0, (0, 0, 0))
+    easy_text = button_font.render('Easy', 0, (LINE_COLOR))
+    medium_text = button_font.render('Medium', 0, (LINE_COLOR))
+    hard_text = button_font.render('Hard', 0, (LINE_COLOR))
 
-    easy_surface = pygame.Surface((easy_text.get_size()[0] + 20), easy_text.get_size()[1] + 20)
-    easy_surface.fill(LINE_COLOR)
+    '''easy_surface = pygame.Surface()
+    easy_surface.fill(LINE_COLOR) #falta trabajo en el surface del las opciones
     easy_surface.blit(easy_text, (10, 10))
+    '''
     # Initialize button background color and text
     # Draw buttons
-    easy_rectangle = easy_surface.get_rect(
-        location=(WIDTH // 2, HEIGHT // 2 + 400))
-    screen.blit(easy_surface, easy_rectangle)
-    # screen.blit(medium_text)
-    # screen.blit(hard_text)
+    easy_rectangle = easy_text.get_rect(
+        center=(WIDTH // 2 - 300, HEIGHT // 2 + 250))
+    screen.blit(easy_text, easy_rectangle)
+    medium_rectangle = medium_text.get_rect(
+        center=(WIDTH // 2, HEIGHT//2 + 250))
+    screen.blit(medium_text, medium_rectangle)
+    hard_rectangle = hard_text.get_rect(
+        center=(WIDTH // 2 + 300, HEIGHT//2 + 250))
+    screen.blit(hard_text, hard_rectangle)
 
     while True:
         for event in pygame.event.get():
