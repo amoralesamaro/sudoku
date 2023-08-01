@@ -44,7 +44,7 @@ class Cell:
 
         if self.cell_value != 0:
             num_rect = num_surf.get_rect(center=(
-                self.col * SQUARE_SIZE + SQUARE_SIZE // 2,  # x coor
-                self.row * SQUARE_SIZE + SQUARE_SIZE // 2))  # y coor
+                self.col * SQUARE_SIZE + SQUARE_SIZE // 2,  # x coordinate
+                self.row * SQUARE_SIZE + SQUARE_SIZE // 2))  # y coordinate
             self.screen.blit(num_surf, num_rect)
 
