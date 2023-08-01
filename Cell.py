@@ -7,11 +7,14 @@ class Cell:
     # There are 81 Cells in a Board
     def __init__(self, value, row, col, screen):
         # Constructor for the Cell class
-        pass
+        self.value = value
+        self.row = row
+        self.col = col
+        self.screen = screen
+        self.selected = False
 
     def set_cell_value(self, value):
         # Setter for this cell's value
-        # comment
         pass
 
     def set_checked_value(self, value):
