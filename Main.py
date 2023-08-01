@@ -30,9 +30,9 @@ def draw_game_start(screen):
 
     # Initialize buttons
     # Initialize text first
-    easy_text = button_font.render('Easy', 0, (LINE_COLOR))
-    medium_text = button_font.render('Medium', 0, (LINE_COLOR))
-    hard_text = button_font.render('Hard', 0, (LINE_COLOR))
+    easy_text = button_font.render('Easy', 0, (ORANGE_COLOR))
+    medium_text = button_font.render('Medium', 0, (ORANGE_COLOR))
+    hard_text = button_font.render('Hard', 0, (ORANGE_COLOR))
 
     '''easy_surface = pygame.Surface()
     easy_surface.fill(LINE_COLOR) #falta trabajo en el surface del las opciones
