@@ -4,6 +4,7 @@
 import pygame
 from Constants import *
 
+
 class Cell:
     # This class represents a single cell in the Sudoku board.
     # There are 81 Cells in a Board

@@ -9,20 +9,24 @@ from Cell import Cell
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
-    def __init__(self, width, height, screen, difficulty):
+    def __init__(self, width, height, screen): #missing difficulty
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
         self.width = width
         self.height = height
         self.screen = screen
-        self.difficulty = difficulty
+      #  self.difficulty = difficulty
 
     def draw(self):
         # Draws an outline of the Sudoku grid
         # Bold lines to delineate 3x3 boxes
         # Draws every cell on this board
-        pass
+        for i in range(1, 3):
+            pygame.draw.line(self.screen, LINE_COLOR, (0, SQUARE_SIZE * i), (WIDTH, SQUARE_SIZE * i), LINE_WIDTH)
+        # draw vertical
+        for i in range(1, 3):
+            pygame.draw.line(self.screen, LINE_COLOR, (SQUARE_SIZE * i, 0), (SQUARE_SIZE * i, HEIGHT), LINE_WIDTH)
 
     def select(self, row, col):
         # Marks the cell at (row,col) in the board as the current selected cell
