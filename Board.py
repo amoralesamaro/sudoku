@@ -1,3 +1,6 @@
+import pygame, sys
+from constants import *
+from Cell import *
 # Class board
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
