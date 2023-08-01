@@ -9,7 +9,8 @@ class Cell:
     # There are 81 Cells in a Board
     def __init__(self, value, row, col, screen):
         # Constructor for the Cell class
-        self.value = value
+        self.cell_value = value
+        self.sketched_value = value
         self.row = row
         self.col = col
         self.screen = screen
@@ -17,11 +18,11 @@ class Cell:
 
     def set_cell_value(self, value):
         # Setter for this cell's value
-        pass
+        self.cell_value = value
 
     def set_checked_value(self, value):
         # Setter for this cell's sketched value
-        pass
+        self.sketched_value = value
 
     def draw(self):
         # Draw this cell , along with the value inside it.
