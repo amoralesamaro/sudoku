@@ -22,7 +22,22 @@ def draw_game_start(screen):
         center=(WIDTH // 2, HEIGHT // 2 - 150))
     screen.blit(title_surface, title_rectangle)
 
+    #Initiliaze buttons
+    # Initialize text first
+    '''easy_text = button_font.render('Easy',0,(0,0,0))
+    medium_text = button_font.render('Medium', 0, (0,0,0))
+    hard_text = button_font.render('Hard',0,(0,0,0))
 
+    # Draw buttons
+    screen.blit(easy_text)
+    screen.blit(medium_text)
+    screen.blit(hard_text)
+    '''
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                sys.exit()
+        pygame.display.update()
 def main():
     pygame.init()
     pygame.display.set_caption('Sudoku')
