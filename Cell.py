@@ -1,3 +1,5 @@
+import pygame, sys
+from constants import *
 # Project 4
 # Class Cell
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
