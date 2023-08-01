@@ -1,6 +1,8 @@
 # Project 4
 # Class Cell
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
+import pygame
+from Constants import *
 
 class Cell:
     # This class represents a single cell in the Sudoku board.

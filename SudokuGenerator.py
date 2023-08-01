@@ -1,6 +1,9 @@
 # SudokuGenerator
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
+import pygame
+from Constants import *
+
 class SudokuGenerator:
     # This class generates a Sudoku - the puzzle as well as the solution
     def __init__(self, row_length, removed_cells):
