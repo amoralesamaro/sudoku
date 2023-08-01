@@ -27,6 +27,9 @@ class Board:
         # draw vertical
         for i in range(1, 3):
             pygame.draw.line(self.screen, LINE_COLOR, (SQUARE_SIZE * i, 0), (SQUARE_SIZE * i, HEIGHT), LINE_WIDTH)
+        # draw in the square
+        for i in range(1, 9):
+            pygame.draw.line(self.screen, LINE_COLOR, (0, WIDTH_BOX * i), (SQUARE_SIZE, WIDTH_BOX * i), LINE_WIDTH)
 
     def select(self, row, col):
         # Marks the cell at (row,col) in the board as the current selected cell
