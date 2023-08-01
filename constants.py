@@ -3,12 +3,12 @@
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 
 WIDTH = 900
-HEIGHT = 1000
+HEIGHT = 900
 LINE_WIDTH = 5
 WIN_LINE_WIDTH = 10
 BOARD_ROWS = 9
 BOARD_COLS = 9
-SQUARE_SIZE = 100
+SQUARE_SIZE = 300
 WIDTH_BOX = 100
 HEIGHT_BOX = 100
 RED = (255,0,0)
