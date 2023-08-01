@@ -34,7 +34,7 @@ class Cell:
 
         # draw 'x' or 'o'
         num_font = pygame.font.Font(None, NUM_FONT)
-        num_surf = num_font.render('x', 0, NUM_COLOR)
+        num_surf = num_font.render(self.cell_value, 0, NUM_COLOR)
         # 3. specify the location
 
         if self.selected:
