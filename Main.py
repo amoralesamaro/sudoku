@@ -11,11 +11,10 @@ def draw_game_start(screen):
     # Welcome message
     # Select the game mode
     # Easy, Medium, Hard
-
     start_title_font = pygame.font.Font(None, 100)
     button_font = pygame.font.Font(None, 70)
     # Image background
-    screen.fill(BG_COLOR)
+    screen.fill(GRAY_COLOR)
     # Initialize and draw the title of the game
     # Welcome to Sudoku
     title_surface = start_title_font.render('Welcome to Sudoku', 0, LINE_COLOR)
