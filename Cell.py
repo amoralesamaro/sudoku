@@ -28,7 +28,7 @@ class Cell:
         # Draw this cell , along with the value inside it.
         # If this cell has a nonzero value, that value is displayed
         # Otherwise, no value is displayed in the cell
-        # the cell is outlined red if it is currentlyhhh selected.
+        # the cell is outlined red if it is currently selected.
 
 
         # draw 'x' or 'o'
