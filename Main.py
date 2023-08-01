@@ -20,9 +20,14 @@ def draw_game_start(screen):
     # Welcome to Sudoku
     title_surface = start_title_font.render('Welcome to Sudoku', 0, LINE_COLOR)
     title_rectangle = title_surface.get_rect(
-        center=(WIDTH // 2, HEIGHT // 2 - 150))
+        center=(WIDTH // 2, HEIGHT // 2 - 250))
     screen.blit(title_surface, title_rectangle)
-
+    # Select Game Mode:
+    game_title_font = pygame.font.Font(None, 80)
+    title_surface = game_title_font.render('Select Game Mode:', 0, LINE_COLOR)
+    title_rectangle = title_surface.get_rect(
+        center=(WIDTH // 2, HEIGHT - 450))
+    screen.blit(title_surface, title_rectangle)
     #Initiliaze buttons
     # Initialize text first
     '''easy_text = button_font.render('Easy',0,(0,0,0))
