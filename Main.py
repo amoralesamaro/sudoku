@@ -11,7 +11,6 @@ def draw_game_start(screen):
     # Welcome message
     # Select the game mode
     # Easy, Medium, Hard
-
     start_title_font = pygame.font.Font(None, 100)
     button_font = pygame.font.Font(None, 70)
     # Image background
@@ -28,27 +27,41 @@ def draw_game_start(screen):
     title_rectangle = title_surface.get_rect(
         center=(WIDTH // 2, HEIGHT - 450))
     screen.blit(title_surface, title_rectangle)
-    #Initiliaze buttons
-    # Initialize text first
-    '''easy_text = button_font.render('Easy',0,(0,0,0))
-    medium_text = button_font.render('Medium', 0, (0,0,0))
-    hard_text = button_font.render('Hard',0,(0,0,0))
 
-    # Draw buttons
-    screen.blit(easy_text)
-    screen.blit(medium_text)
-    screen.blit(hard_text)
+    # Initialize buttons
+    # Initialize text first
+    easy_text = button_font.render('Easy', 0, (ORANGE_COLOR))
+    medium_text = button_font.render('Medium', 0, (ORANGE_COLOR))
+    hard_text = button_font.render('Hard', 0, (ORANGE_COLOR))
+
+    '''easy_surface = pygame.Surface()
+    easy_surface.fill(LINE_COLOR) #falta trabajo en el surface del las opciones
+    easy_surface.blit(easy_text, (10, 10))
     '''
+    # Initialize button background color and text
+    # Draw buttons
+    easy_rectangle = easy_text.get_rect(
+        center=(WIDTH // 2 - 300, HEIGHT // 2 + 250))
+    screen.blit(easy_text, easy_rectangle)
+    medium_rectangle = medium_text.get_rect(
+        center=(WIDTH // 2, HEIGHT//2 + 250))
+    screen.blit(medium_text, medium_rectangle)
+    hard_rectangle = hard_text.get_rect(
+        center=(WIDTH // 2 + 300, HEIGHT//2 + 250))
+    screen.blit(hard_text, hard_rectangle)
+
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
         pygame.display.update()
+
+
 def main():
     pygame.init()
     pygame.display.set_caption('Sudoku')
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
-    draw_game_start(screen) # Call function to draw the start screen
+    draw_game_start(screen)  # Call function to draw the start screen
     screen.fill(BG_COLOR)
     board = Board(WIDTH, HEIGHT, screen)
     board.draw()
