@@ -25,7 +25,10 @@ class SudokuGenerator:
     '''
 
     def __init__(self, row_length, removed_cells):
-        pass
+        self.row_length = row_length
+        self.removed_cells = removed_cells
+        self.board = [['-' for i in range(row_length)] for j in range(row_length)]
+        self.box_length = math.sqrt(row_length)
 
     '''
 	Returns a 2D python list of numbers which represents the board
@@ -35,7 +38,7 @@ class SudokuGenerator:
     '''
 
     def get_board(self):
-        pass
+        return self.board
 
     '''
 	Displays the board to the console
@@ -46,7 +49,11 @@ class SudokuGenerator:
     '''
 
     def print_board(self):
-        pass
+        for row in self.board:
+            for col in row:
+                print(col, end=" ")
+            print()
+
 
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
@@ -60,7 +67,10 @@ class SudokuGenerator:
     '''
 
     def valid_in_row(self, row, num):
-        pass
+        for i in range(self.row_length):
+            if self.board[row][i] == num:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the specified column (vertical) of the board
@@ -74,7 +84,10 @@ class SudokuGenerator:
     '''
 
     def valid_in_col(self, col, num):
-        pass
+        for i in range(self.row_length):
+            if self.board[int(i)][int(col)] == num:
+                return False
+        return True
 
     '''
 	Determines if num is contained in the 3x3 box specified on the board
@@ -90,7 +103,11 @@ class SudokuGenerator:
     '''
 
     def valid_in_box(self, row_start, col_start, num):
-        pass
+        for i in range(3):
+            for j in range(3):
+                if self.board[int(row_start+i)][int(col_start+j)] == num:
+                    return False
+        return True
 
     '''
     Determines if it is valid to enter num at (row, col) in the board
@@ -104,7 +121,10 @@ class SudokuGenerator:
     '''
 
     def is_valid(self, row, col, num):
-        pass
+        if self.valid_in_col(col, num) and self.valid_in_row(row, num):
+            if self.valid_in_box(((row//3)*3), ((col//3)*3), num):
+                return True
+        return False
 
     '''
     Fills the specified 3x3 box with values
@@ -118,7 +138,12 @@ class SudokuGenerator:
     '''
 
     def fill_box(self, row_start, col_start):
-        pass
+        for i in range(3):
+            for j in range(3):
+                num = random.randint(1, 9)
+                while not self.is_valid(row_start+i, col_start+j, num):
+                    num = random.randint(1, 9)
+                self.board[row_start + i][col_start+j] = num
 
     '''
     Fills the three boxes along the main diagonal of the board
@@ -129,7 +154,9 @@ class SudokuGenerator:
     '''
 
     def fill_diagonal(self):
-        pass
+        self.fill_box(0, 0)
+        self.fill_box(3, 3)
+        self.fill_box(6, 6)
 
     '''
     DO NOT CHANGE
@@ -165,10 +192,10 @@ class SudokuGenerator:
 
         for num in range(1, self.row_length + 1):
             if self.is_valid(row, col, num):
-                self.board[row][col] = num
+                self.board[row][int(col)] = num
                 if self.fill_remaining(row, col + 1):
                     return True
-                self.board[row][col] = 0
+                self.board[row][int(col)] = 0
         return False
 
     '''
@@ -198,7 +225,13 @@ class SudokuGenerator:
     '''
 
     def remove_cells(self):
-        pass
+        num_of_removed = 0
+        while num_of_removed != self.removed_cells:
+            row = random.randint(0, 8)
+            col = random.randint(0, 8)
+            if self.board[row][col] != 0:
+                self.board[row][col] = 0
+                num_of_removed += 1
 
 
 '''
@@ -225,3 +258,12 @@ def generate_sudoku(size, removed):
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
+
+
+# this is for testing this class/file
+if __name__ == "__main__":
+    game = generate_sudoku(9, 30)
+    for row in game:
+        for col in row:
+            print(col, end=" ")
+        print()
