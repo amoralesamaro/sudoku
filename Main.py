@@ -22,12 +22,11 @@ def draw_game_start(screen):
         center=(WIDTH // 2, HEIGHT // 2 - 250))
     screen.blit(title_surface, title_rectangle)
     # Select Game Mode:
-    game_title_font = pygame.font.Font(None, 80)
+    game_title_font = pygame.font.Font(None, 70)
     title_surface = game_title_font.render('Select Game Mode:', 0, LINE_COLOR)
     title_rectangle = title_surface.get_rect(
         center=(WIDTH // 2, HEIGHT - 450))
     screen.blit(title_surface, title_rectangle)
-
     # Initialize buttons
     # Initialize text first
     # new text font for the three choices (Easy, Medium, Hard)
@@ -47,7 +46,7 @@ def draw_game_start(screen):
     # Hard
     hard_surface = pygame.Surface((hard_text.get_size()[0] + 20, hard_text.get_size()[1] + 20))
     hard_surface.fill(ORANGE_COLOR)
-    hard_surface.blit(hard_text, (10,10))
+    hard_surface.blit(hard_text, (10, 10))
     # Initialize button background color and text
     # Draw buttons
     easy_rectangle = easy_text.get_rect(
@@ -73,7 +72,37 @@ def draw_game_start(screen):
         pygame.display.update()
 
 
+def draw_game_over(screen):
+    game_over_font = pygame.font.Font(None, 120)
+    screen.fill(BG_COLOR)
+    winner = 0  # for now
+    text_font = pygame.font.Font(None, 90)
+    if winner != 0:
+        text = f'Game Won!'
+        exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
+        exit_text_rectangle = exit_text.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 + 180))
+        exit_surface = pygame.Surface((exit_text.get_size()[0] + 20, exit_text.get_size()[1] + 20))
+        exit_surface.fill(ORANGE_COLOR)
+        exit_surface.blit(exit_text, (10, 10))
+        screen.blit(exit_surface, exit_text_rectangle)
+    else:
+        text = f'Game Over :('
+        restart_text = text_font.render('RESTART', 0, WHITE_COLOR)
+        restart_text_rectangle = restart_text.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 + 180))
+        restart_surface = pygame.Surface((restart_text.get_size()[0] + 20, restart_text.get_size()[1] + 20))
+        restart_surface.fill(ORANGE_COLOR)
+        restart_surface.blit(restart_text, (10, 10))
+        screen.blit(restart_surface, restart_text_rectangle)
+    game_over_text = game_over_font.render(text, 0, LINE_COLOR)
+    game_over_rectangle = game_over_text.get_rect(
+        center=(WIDTH // 2, HEIGHT // 2 - 100))
+    screen.blit(game_over_text, game_over_rectangle)
+
+
 def main():
+    game_over = False  # Fix this before leaving
     pygame.init()
     pygame.display.set_caption('Sudoku')
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -86,8 +115,12 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+        '''if game_over: # Ignore this for now.
+            pygame.display.update()
+            pygame.time.delay(1000)
+            draw_game_over(screen)
+        '''
         pygame.display.update()
-
 
 if __name__ == '__main__':
     main()
