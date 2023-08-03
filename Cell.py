@@ -32,7 +32,7 @@ class Cell:
         # the cell is outlined red if it is currently selected.
 
 
-        # draw 'x' or 'o'
+        # draw the value of the cell
         num_font = pygame.font.Font(None, NUM_FONT)
         num_surf = num_font.render(self.cell_value, 0, NUM_COLOR)
         # 3. specify the location
