@@ -102,7 +102,7 @@ def draw_game_over(screen):
 
 
 def main():
-    game_over = False  # Fix this before leaving
+    game_over = False
     pygame.init()
     pygame.display.set_caption('Sudoku')
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
@@ -115,12 +115,13 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-        '''if game_over: # Ignore this for now.
+        if game_over:
             pygame.display.update()
             pygame.time.delay(1000)
             draw_game_over(screen)
-        '''
+
         pygame.display.update()
+
 
 if __name__ == '__main__':
     main()
