@@ -262,7 +262,7 @@ def generate_sudoku(size, removed):
 
 # this is for testing this class/file
 if __name__ == "__main__":
-    game = generate_sudoku(9, 50)
+    game = generate_sudoku(9, 30)
     for row in game:
         for col in row:
             print(col, end=" ")
