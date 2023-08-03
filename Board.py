@@ -12,14 +12,14 @@ from Cell import Cell
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
-    def __init__(self, width, height, screen, difficulty):
+    def __init__(self, width, height, screen): #difficulty
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
         self.width = width
         self.height = height
         self.screen = screen
-        self.difficulty = difficulty
+        #self.difficulty = difficulty
 
     def draw(self):
         # Draws an outline of the Sudoku grid
