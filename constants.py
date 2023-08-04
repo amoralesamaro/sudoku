@@ -3,8 +3,8 @@
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 #xxxx
 WIDTH = 900
-SCREEN_HEIGHT = 1000
-HEIGHT = 900
+SCREEN_HEIGHT = 900
+HEIGHT = 800
 LINE_WIDTH = 5
 WIN_LINE_WIDTH = ''
 BOARD_ROWS = 9
