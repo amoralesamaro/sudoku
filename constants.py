@@ -1,9 +1,10 @@
 # Project 4 Sudoku
 # Constants File
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
-
+#xxxx
 WIDTH = 900
-HEIGHT = 900
+SCREEN_HEIGHT = 900
+HEIGHT = 800
 LINE_WIDTH = 5
 WIN_LINE_WIDTH = ''
 BOARD_ROWS = 9
@@ -15,3 +16,6 @@ LINE_WIDTH_BOX = 2
 RED = (255,0,0)
 BG_COLOR = (255, 255, 245)
 LINE_COLOR = (0, 0, 0)
+GRAY_COLOR = (169,169,169)
+ORANGE_COLOR = (255,127,0)
+WHITE_COLOR = (248,248,255)
