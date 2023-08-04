@@ -51,35 +51,61 @@ class Board:
 
 
     def click(self, x, y):
-        # If a tuple (x,y) coordinates within the displayed board
-        # This function returns a tuple of the (row,col) of the cell which was clicked.
-        # Otherwise, the function returns None
-        pass
+       # If a tuple (x,y) coordinates within the displayed board
+        if 0 <= row < 9 and 0 <= col < 9:
+             # This function returns a tuple of the (row,col) of the cell which was clicked.
+            row  = y // SQUARE_SIZE
+            col = x // SQUARE_SIZE
+            return row, col
+        else:
+            # Otherwise, the function returns None
+            return None 
 
     def clear(self):
         # Clears the value cell
         # Note that the user can only remove the cell values
         # and sketched value that are filled by themselves
-        pass
+        row, col = self.find_selected_cell()
+        if row or col:             
+            self.cells[row][col].set_cell_value('0')
+            self.cells[row][col].draw()
+
 
     def sketch(self, value):
         # sets the sketched value of the current selected cell equal to user entered value
         # It will be displayed in the top left corner of the cell using the draw() function
-        pass
+        row, col = self.find_selected_cell()
+        if row or col:  
+            self.cells[row][col].set_checked_value(value)
+            self.cells[row][col].draw()
 
     def place_number(self, value):
         # Sets the value of the current selected cell equal to user entered value
         # Called when the user presses the Enter Key
-        pass
+        row, col = self.find_selected_cell()
+        if row or col:
+            self.cells[row][col].set_cell_value(value)
+            self.cells[row][col].draw()
+
 
     def reset_to_original(self):
         # Reset all cells in the board to their original values
         # (0 if cleared, otherwise the corresponding digit)
-        pass
+        for row in range(9):
+            for col in range(9):
+                if self.board[row][col].cell_value == '0':
+                    self.cells[row][col].set_cell_value('0')
+                    self.cells[row][col].set_checked_value('0')
+                    self.cells[row][col].draw()
 
     def is_full(self):
         # Returns a Boolean value indicating whether the board is full or not
-        pass
+        for row in range(9):
+            for col in range(9):
+                if self.board[row][col].cell_value == '0':
+                    return False
+        
+        return True
 
     def update_board(self):
         # Updates the underlying 2D board with the values in all cells
@@ -93,3 +119,8 @@ class Board:
     def check_board(self):
         # Check whether the Sudoku board is solved correctly
         pass
+
+    def find_selected_cell(self):
+        x, y = pygame.mouse.get_pos()
+        row, col = self.click(x, y)
+        return row, col
