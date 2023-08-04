@@ -4,6 +4,7 @@
 import pygame, sys
 from constants import *
 from Board import Board
+from sudoku_generator import SudokuGenerator
 
 
 def draw_game_start(screen):
@@ -63,11 +64,14 @@ def draw_game_start(screen):
             if event.type == pygame.QUIT:
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN:
-                if easy_rectangle.collidepoint(event.pos) or medium_rectangle.collidepoint(event.pos) or \
-                        hard_rectangle.collidepoint(event.pos):
+                if easy_rectangle.collidepoint(event.pos):
+                    return 30
+                if  medium_rectangle.collidepoint(event.pos):
+                    return 40
+                if hard_rectangle.collidepoint(event.pos):
+                    return 50
                     # checks if the mouse is on the easy button
                     # if the mouse is on the easy button, return to the main
-                    return
         pygame.display.update()
 
 
@@ -145,10 +149,18 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+
+            if event.type == pygame.MOUSEBUTTONDOWN and not game_over:
+                x, y = event.pos
+
+
+
         if game_over:
             pygame.display.update()
             pygame.time.delay(1000)
             draw_game_over(screen)
+
+
 
         pygame.display.update()
 
