@@ -12,7 +12,6 @@ def draw_game_start(screen):
     # Select the game mode
     # Easy, Medium, Hard
     start_title_font = pygame.font.Font(None, 100)
-    button_font = pygame.font.Font(None, 70)
     # Image background
     screen.fill(BG_COLOR)
     # Initialize and draw the title of the game
@@ -101,16 +100,29 @@ def draw_game_over(screen):
     screen.blit(game_over_text, game_over_rectangle)
 
 
+def during_game(screen):
+    # Creation of the three options during the game
+    button_font = pygame.font.Font(None, 70)
+    # Reset:
+    reset_surface = button_font.render('Reset', 0, LINE_COLOR)
+    reset_rectangle = reset_surface.get_rect(
+        center=(WIDTH // 2, SCREEN_HEIGHT - 50))
+    screen.blit(reset_surface, reset_rectangle)
+    # Restart
+    # Exit
+
+
 def main():
     game_over = False
     pygame.init()
     pygame.display.set_caption('Sudoku')
-    screen = pygame.display.set_mode((WIDTH, HEIGHT))
+    screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
     draw_game_start(screen)  # Call function to draw the start screen
     screen.fill(BG_COLOR)
-    board = Board(WIDTH, HEIGHT, screen, 'easy')
-    board.select(0,0) # testing the select function from board
+    board = Board(WIDTH, SCREEN_HEIGHT, screen)
+    # board.select(0,0) # testing the select function from board
     board.draw()
+    during_game(screen)
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
