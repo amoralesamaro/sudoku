@@ -104,20 +104,29 @@ def during_game(screen):
     # Creation of the three options during the game
     button_font = pygame.font.Font(None, 60)
     # Reset:
-    reset_surface = button_font.render('RESET', 0, LINE_COLOR)
+    reset_surface = button_font.render('RESET', 0, WHITE_COLOR)
+    reset_border = pygame.Surface((reset_surface.get_size()[0] + 20, reset_surface.get_size()[1] + 10))
+    reset_border.fill(ORANGE_COLOR)
+    reset_border.blit(reset_surface, (10, 10))
     reset_rectangle = reset_surface.get_rect(
-        center=(WIDTH // 2 - 250, SCREEN_HEIGHT - 50))
-    screen.blit(reset_surface, reset_rectangle)
+        center=(WIDTH // 2 - 200, SCREEN_HEIGHT - 60))
+    screen.blit(reset_border, reset_rectangle)
     # Restart
-    restart_surface = button_font.render('RESTART', 0, LINE_COLOR)
+    restart_surface = button_font.render('RESTART', 0, WHITE_COLOR)
+    restart_border = pygame.Surface((restart_surface.get_size()[0] + 20, restart_surface.get_size()[1] + 10))
+    restart_border.fill(ORANGE_COLOR)
+    restart_border.blit(restart_surface, (10, 10))
     restart_rectangle = restart_surface.get_rect(
-        center=(WIDTH // 2, SCREEN_HEIGHT - 50))
-    screen.blit(restart_surface, restart_rectangle)
+        center=(WIDTH // 2, SCREEN_HEIGHT - 60))
+    screen.blit(restart_border, restart_rectangle)
     # Exit
-    exit_surface = button_font.render('EXIT', 0, LINE_COLOR)
+    exit_surface = button_font.render('EXIT', 0, WHITE_COLOR)
+    exit_border = pygame.Surface((exit_surface.get_size()[0] + 20, exit_surface.get_size()[1] + 10))
+    exit_border.fill(ORANGE_COLOR)
+    exit_border.blit(exit_surface, (10, 10))
     exit_rectangle = exit_surface.get_rect(
-        center=(WIDTH // 2 + 250, SCREEN_HEIGHT - 50))
-    screen.blit(exit_surface, exit_rectangle)
+        center=(WIDTH // 2 + 185, SCREEN_HEIGHT - 60))
+    screen.blit(exit_border, exit_rectangle)
 
 
 def main():
