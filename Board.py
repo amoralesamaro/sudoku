@@ -12,14 +12,19 @@ from Cell import Cell
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
-    def __init__(self, width, height, screen): #difficulty
+    def __init__(self, width, height, screen, difficulty):
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
         self.width = width
         self.height = height
         self.screen = screen
-        #self.difficulty = difficulty
+        self.difficulty = difficulty
+        self.board = [['0' for i in range(9)] for j in range(9)]
+        self.cells = [
+            [Cell(self.board[i][j], i, j, screen) for j in range(9)]
+            for i in range(9)
+        ]
 
     def draw(self):
         # Draws an outline of the Sudoku grid
@@ -41,7 +46,9 @@ class Board:
         # Marks the cell at (row,col) in the board as the current selected cell
         # Once a cell has been selected
         # The user can edit its value or sketched value
-        pass
+        self.cells[row][col].selected = True
+        self.cells[row][col].draw()
+
 
     def click(self, x, y):
         # If a tuple (x,y) coordinates within the displayed board

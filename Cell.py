@@ -40,13 +40,13 @@ class Cell:
         if self.selected:
             # draw a red rectangle around selected cell
             pygame.draw.rect(self.screen, RED,
-                             pygame.Rect(self.col * SQUARE_SIZE, self.row * SQUARE_SIZE,
-                             SQUARE_SIZE, SQUARE_SIZE), LINE_WIDTH)
+                             pygame.Rect(self.col * CELL_SIZE, self.row * CELL_SIZE,
+                             CELL_SIZE, CELL_SIZE), LINE_WIDTH)
             self.selected = False
 
         if self.cell_value != 0:
             num_rect = num_surf.get_rect(center=(
-                self.col * SQUARE_SIZE + SQUARE_SIZE // 2,  # x coordinate
-                self.row * SQUARE_SIZE + SQUARE_SIZE // 2))  # y coordinate
+                self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
+                self.row * CELL_SIZE + CELL_SIZE // 2))  # y coordinate
             self.screen.blit(num_surf, num_rect)
 
