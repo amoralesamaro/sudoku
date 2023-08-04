@@ -11,17 +11,17 @@ def draw_game_start(screen):
     # Welcome message
     # Select the game mode
     # Easy, Medium, Hard
-    start_title_font = pygame.font.Font(None, 100)
+    start_title_font = pygame.font.Font(None, 65)
     # Image background
     screen.fill(BG_COLOR)
     # Initialize and draw the title of the game
     # Welcome to Sudoku
     title_surface = start_title_font.render('Welcome to Sudoku', 0, LINE_COLOR)
     title_rectangle = title_surface.get_rect(
-        center=(WIDTH // 2, HEIGHT // 2 - 200))
+        center=(WIDTH // 2, HEIGHT // 2 - 100))
     screen.blit(title_surface, title_rectangle)
     # Select Game Mode:
-    game_title_font = pygame.font.Font(None, 70)
+    game_title_font = pygame.font.Font(None, 55)
     title_surface = game_title_font.render('Select Game Mode:', 0, LINE_COLOR)
     title_rectangle = title_surface.get_rect(
         center=(WIDTH // 2, HEIGHT // 2 + 50))
@@ -29,7 +29,7 @@ def draw_game_start(screen):
     # Initialize buttons
     # Initialize text first
     # new text font for the three choices (Easy, Medium, Hard)
-    text_font = pygame.font.Font(None, 65)
+    text_font = pygame.font.Font(None, 45)
     easy_text = text_font.render('EASY', 0, WHITE_COLOR)
     medium_text = text_font.render('MEDIUM', 0, WHITE_COLOR)
     hard_text = text_font.render('HARD', 0, WHITE_COLOR)
@@ -49,13 +49,13 @@ def draw_game_start(screen):
     # Initialize button background color and text
     # Draw buttons
     easy_rectangle = easy_text.get_rect(
-        center=(WIDTH // 2 - 250, HEIGHT // 2 + 300))
+        center=(WIDTH // 2 - 140, HEIGHT // 2 + 170))
     screen.blit(easy_surface, easy_rectangle)
     medium_rectangle = medium_text.get_rect(
-        center=(WIDTH // 2, HEIGHT // 2 + 300))
+        center=(WIDTH // 2, HEIGHT // 2 + 170))
     screen.blit(medium_surface, medium_rectangle)
     hard_rectangle = hard_text.get_rect(
-        center=(WIDTH // 2 + 250, HEIGHT // 2 + 300))
+        center=(WIDTH // 2 + 140, HEIGHT // 2 + 170))
     screen.blit(hard_surface, hard_rectangle)
 
     while True:
@@ -102,14 +102,14 @@ def draw_game_over(screen):
 
 def during_game(screen):
     # Creation of the three options during the game
-    button_font = pygame.font.Font(None, 60)
+    button_font = pygame.font.Font(None, 40)
     # Reset:
     reset_surface = button_font.render('RESET', 0, WHITE_COLOR)
     reset_border = pygame.Surface((reset_surface.get_size()[0] + 20, reset_surface.get_size()[1] + 10))
     reset_border.fill(ORANGE_COLOR)
     reset_border.blit(reset_surface, (10, 10))
     reset_rectangle = reset_surface.get_rect(
-        center=(WIDTH // 2 - 200, SCREEN_HEIGHT - 60))
+        center=(WIDTH // 2 - 150, SCREEN_HEIGHT - 60))
     screen.blit(reset_border, reset_rectangle)
     # Restart
     restart_surface = button_font.render('RESTART', 0, WHITE_COLOR)
@@ -125,7 +125,7 @@ def during_game(screen):
     exit_border.fill(ORANGE_COLOR)
     exit_border.blit(exit_surface, (10, 10))
     exit_rectangle = exit_surface.get_rect(
-        center=(WIDTH // 2 + 185, SCREEN_HEIGHT - 60))
+        center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
 
 
