@@ -53,8 +53,8 @@ class Board:
         num_font = pygame.font.Font(None, NUM_FONT)
         num_surf = num_font.render(self.cells[row][col].cell_value, 0, NUM_COLOR)
         num_rect = num_surf.get_rect(center=(
-            col * CELL_SIZE + CELL_SIZE // 2,  # x coor
-            row * CELL_SIZE + CELL_SIZE // 2))  # y coor
+            col * CELL_SIZE + CELL_SIZE // 2,
+            row * CELL_SIZE + CELL_SIZE // 2))
         self.screen.blit(num_surf, num_rect)
         pass
 
