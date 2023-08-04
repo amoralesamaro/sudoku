@@ -46,17 +46,9 @@ class Board:
         # Marks the cell at (row,col) in the board as the current selected cell
         # Once a cell has been selected
         # The user can edit its value or sketched value
-        pygame.draw.rect(self.screen, RED,
-                         pygame.Rect(col * CELL_SIZE, row * CELL_SIZE,
-                                     CELL_SIZE, CELL_SIZE), LINE_WIDTH)
+        self.cells[row][col].selected = True
+        self.cells[row][col].draw()
 
-        num_font = pygame.font.Font(None, NUM_FONT)
-        num_surf = num_font.render(self.cells[row][col].cell_value, 0, NUM_COLOR)
-        num_rect = num_surf.get_rect(center=(
-            col * CELL_SIZE + CELL_SIZE // 2,
-            row * CELL_SIZE + CELL_SIZE // 2))
-        self.screen.blit(num_surf, num_rect)
-        pass
 
     def click(self, x, y):
         # If a tuple (x,y) coordinates within the displayed board
