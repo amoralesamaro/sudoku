@@ -15,7 +15,7 @@ class Cell:
         self.row = row
         self.col = col
         self.screen = screen
-        # self.selected = False
+        self.selected = False
 
     def set_cell_value(self, value):
         # Setter for this cell's value
@@ -46,7 +46,7 @@ class Cell:
 
         if self.cell_value != 0:
             num_rect = num_surf.get_rect(center=(
-                self.col * SQUARE_SIZE + SQUARE_SIZE // 2,  # x coordinate
-                self.row * SQUARE_SIZE + SQUARE_SIZE // 2))  # y coordinate
+                self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
+                self.row * CELL_SIZE + CELL_SIZE // 2))  # y coordinate
             self.screen.blit(num_surf, num_rect)
 
