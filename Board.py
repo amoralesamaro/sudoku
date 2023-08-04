@@ -103,22 +103,79 @@ class Board:
         for row in range(9):
             for col in range(9):
                 if self.board[row][col].cell_value == '0':
-                    return False
-        
+                    return False 
+                
         return True
 
     def update_board(self):
         # Updates the underlying 2D board with the values in all cells
+        for row in range(9):
+            for col in range(9):
+                self.board[row][col] = self.cells[row][col].cell_value
         pass
 
     def find_empty(self):
         # Finds an empty cell and returns its row and col as a tuple
         # (x,y)
-        pass
+        for row in range(9):
+            for col in range(9):
+                if self.cells[row][col].cell_value == '0':
+                    return row, col
+        return None, None
 
     def check_board(self):
         # Check whether the Sudoku board is solved correctly
-        pass
+        for row in range(9):
+            for col in range(9):
+                if not self.is_valid(row, col):
+                    return False
+        return True
+    
+    def is_valid_(self, row, col):
+        # check if the current cell value is valid within its row, col and box
+        return (self.is_valid_row(row) and 
+                self.is_valid_col(col) and
+                self.is_valid_box(row, col)
+                )
+    
+    def is_valid_row(self, row):
+        # check if the current row is valid
+        values = set()
+        for col in range(9):
+            value = self.cells[row][col].cell_value
+            if value != 0:
+                if value in values:
+                    return False
+                value.add(value)
+        
+        return True
+    
+    def is_valid_col(self, col):
+        # checked if the corrent column is valid
+        values = set()
+        for row in range(9):
+            value = self.cells[row][col].cell_value
+            if value != 0:
+                if value in values:
+                    return False
+                values.add(value)
+        
+        return True
+    
+    def is_valid_box(self, row, col):
+        # checked if the current 3x3 box is valid
+        values = set()
+        box_row = row // 3 * 3
+        box_col = col // 3 * 3
+        for i in range(box_row, box_row + 3):
+            for j in range(box_col, box_col + 3):
+                value = self.cells[i][j].cell_value
+                if value != '0':
+                    if value in values:
+                        return False
+                    values.add(value)
+
+        return True
 
     def find_selected_cell(self):
         x, y = pygame.mouse.get_pos()
