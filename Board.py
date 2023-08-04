@@ -158,7 +158,7 @@ class Board:
             if value != 0:
                 if value in values:
                     return False
-                value.add(value)
+                values.add(value)
         
         return True
     
@@ -166,9 +166,16 @@ class Board:
         # checked if the current 3x3 box is valid
         values = set()
         box_row = row // 3 * 3
-        box_row = col // 3 * 3
+        box_col = col // 3 * 3
+        for i in range(box_row, box_row + 3):
+            for j in range(box_col, box_col + 3):
+                value = self.cells[i][j].cell_value
+                if value != '0':
+                    if value in values:
+                        return False
+                    values.add(value)
 
-
+        return True
 
     def find_selected_cell(self):
         x, y = pygame.mouse.get_pos()
