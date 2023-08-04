@@ -20,6 +20,11 @@ class Board:
         self.height = height
         self.screen = screen
         self.difficulty = difficulty
+        self.board = [['0' for i in range(9)] for j in range(9)]
+        self.cells = [
+            [Cell(self.board[i][j], i, j, screen) for j in range(9)]
+            for i in range(9)
+        ]
 
     def draw(self):
         # Draws an outline of the Sudoku grid
@@ -41,6 +46,16 @@ class Board:
         # Marks the cell at (row,col) in the board as the current selected cell
         # Once a cell has been selected
         # The user can edit its value or sketched value
+        pygame.draw.rect(self.screen, RED,
+                         pygame.Rect(col * CELL_SIZE, row * CELL_SIZE,
+                                     CELL_SIZE, CELL_SIZE), LINE_WIDTH)
+
+        num_font = pygame.font.Font(None, NUM_FONT)
+        num_surf = num_font.render(self.cells[row][col].cell_value, 0, NUM_COLOR)
+        num_rect = num_surf.get_rect(center=(
+            col * CELL_SIZE + CELL_SIZE // 2,  # x coor
+            row * CELL_SIZE + CELL_SIZE // 2))  # y coor
+        self.screen.blit(num_surf, num_rect)
         pass
 
     def click(self, x, y):

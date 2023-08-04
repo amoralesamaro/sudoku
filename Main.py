@@ -108,7 +108,8 @@ def main():
     screen = pygame.display.set_mode((WIDTH, HEIGHT))
     draw_game_start(screen)  # Call function to draw the start screen
     screen.fill(BG_COLOR)
-    board = Board(WIDTH, HEIGHT, screen)
+    board = Board(WIDTH, HEIGHT, screen, 'easy')
+    board.select(0,0) # testing the select function from board
     board.draw()
     while True:
         for event in pygame.event.get():
