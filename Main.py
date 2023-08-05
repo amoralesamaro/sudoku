@@ -76,9 +76,9 @@ def draw_game_start(screen):
 
 
 def draw_game_over(screen):
-    game_over_font = pygame.font.Font(None, 120)
+    game_over_font = pygame.font.Font(None, 65)
     screen.fill(BG_COLOR)
-    text_font = pygame.font.Font(None, 90)
+    text_font = pygame.font.Font(None, 50)
     winner = True
     if winner:
         text = f'Game Won!'
@@ -131,20 +131,25 @@ def during_game(screen):
     exit_rectangle = exit_surface.get_rect(
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
+    # During the game display the following
     while True:
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if exit_rectangle.collidepoint(event.pos):
+                    # if exit is pressed. Leave the program
                     sys.exit()
                 if reset_rectangle.collidepoint(event.pos):
+                    # if reset is pressed. Reset to original
                     Board.reset_to_original()
                 if restart_rectangle.collidepoint(event.pos):
-                    Board.clear()
+                    # if restart is pressed. Clear the board
+                    main()
         pygame.display.update()
+        # Update the display
 
 
 def main():
-    game_over = False
+    game_over = True
     winner = False
     pygame.init()
     pygame.display.set_caption('Sudoku')
