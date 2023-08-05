@@ -142,7 +142,7 @@ def during_game(screen):
                     # if reset is pressed. Reset to original
                     Board.reset_to_original()
                 if restart_rectangle.collidepoint(event.pos):
-                    # if restart is pressed. Clear the board
+                    # if restart is pressed. Go to the main menu again
                     main()
         pygame.display.update()
         # Update the display
