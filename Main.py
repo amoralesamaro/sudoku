@@ -189,11 +189,6 @@ def main():
                 if board.check_board():
                     winner = True
 
-            board.draw()
-            board.update_board()
-
-
-
 
 
         if game_over:
