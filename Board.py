@@ -52,10 +52,11 @@ class Board:
 
     def click(self, x, y):
        # If a tuple (x,y) coordinates within the displayed board
-        if 0 <= row < 9 and 0 <= col < 9:
+
              # This function returns a tuple of the (row,col) of the cell which was clicked.
-            row  = y // SQUARE_SIZE
-            col = x // SQUARE_SIZE
+        row  = y // SQUARE_SIZE
+        col = x // SQUARE_SIZE
+        if 0 <= row < 9 and 0 <= col < 9:
             return row, col
         else:
             # Otherwise, the function returns None
@@ -93,7 +94,7 @@ class Board:
         # (0 if cleared, otherwise the corresponding digit)
         for row in range(9):
             for col in range(9):
-                if self.board[row][col].cell_value == '0':
+                if self.board[row][col] == '0':
                     self.cells[row][col].set_cell_value('0')
                     self.cells[row][col].set_checked_value('0')
                     self.cells[row][col].draw()
@@ -102,7 +103,7 @@ class Board:
         # Returns a Boolean value indicating whether the board is full or not
         for row in range(9):
             for col in range(9):
-                if self.board[row][col].cell_value == '0':
+                if self.cells[row][col].cell_value == '0':
                     return False 
                 
         return True
