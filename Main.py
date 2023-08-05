@@ -170,7 +170,6 @@ def main():
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
                     row, col = board.find_selected_cell()
-
                 if event.type == pygame.KEYDOWN:
                     if board.select(row, col):
                         board.draw()
