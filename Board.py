@@ -12,14 +12,14 @@ from Cell import Cell
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
-    def __init__(self, width, height, screen): #difficulty
+    def __init__(self, width, height, screen):  # difficulty
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
         self.width = width
         self.height = height
         self.screen = screen
-        #self.difficulty = difficulty
+        # self.difficulty = difficulty
         self.board = [['0' for i in range(9)] for j in range(9)]
         self.cells = [
             [Cell(self.board[i][j], i, j, screen) for j in range(9)]
@@ -49,34 +49,32 @@ class Board:
         self.cells[row][col].selected = True
         self.cells[row][col].draw()
 
-
     def click(self, x, y):
-       # If a tuple (x,y) coordinates within the displayed board
+        # If a tuple (x,y) coordinates within the displayed board
 
-             # This function returns a tuple of the (row,col) of the cell which was clicked.
-        row  = y // SQUARE_SIZE
+        # This function returns a tuple of the (row,col) of the cell which was clicked.
+        row = y // SQUARE_SIZE
         col = x // SQUARE_SIZE
         if 0 <= row < 9 and 0 <= col < 9:
             return row, col
         else:
             # Otherwise, the function returns None
-            return None 
+            return None
 
     def clear(self):
         # Clears the value cell
         # Note that the user can only remove the cell values
         # and sketched value that are filled by themselves
         row, col = self.find_selected_cell()
-        if row or col:             
+        if row or col:
             self.cells[row][col].set_cell_value('0')
             self.cells[row][col].draw()
-
 
     def sketch(self, value):
         # sets the sketched value of the current selected cell equal to user entered value
         # It will be displayed in the top left corner of the cell using the draw() function
         row, col = self.find_selected_cell()
-        if row or col:  
+        if row or col:
             self.cells[row][col].set_checked_value(value)
             self.cells[row][col].draw()
 
@@ -87,7 +85,6 @@ class Board:
         if row or col:
             self.cells[row][col].set_cell_value(value)
             self.cells[row][col].draw()
-
 
     def reset_to_original(self):
         # Reset all cells in the board to their original values
@@ -104,8 +101,8 @@ class Board:
         for row in range(9):
             for col in range(9):
                 if self.cells[row][col].cell_value == '0':
-                    return False 
-                
+                    return False
+
         return True
 
     def update_board(self):
@@ -131,14 +128,14 @@ class Board:
                 if not self.is_valid(row, col):
                     return False
         return True
-    
+
     def is_valid_(self, row, col):
         # check if the current cell value is valid within its row, col and box
-        return (self.is_valid_row(row) and 
+        return (self.is_valid_row(row) and
                 self.is_valid_col(col) and
                 self.is_valid_box(row, col)
                 )
-    
+
     def is_valid_row(self, row):
         # check if the current row is valid
         values = set()
@@ -148,9 +145,9 @@ class Board:
                 if value in values:
                     return False
                 value.add(value)
-        
+
         return True
-    
+
     def is_valid_col(self, col):
         # checked if the corrent column is valid
         values = set()
@@ -160,9 +157,9 @@ class Board:
                 if value in values:
                     return False
                 values.add(value)
-        
+
         return True
-    
+
     def is_valid_box(self, row, col):
         # checked if the current 3x3 box is valid
         values = set()
