@@ -66,7 +66,7 @@ def draw_game_start(screen):
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if easy_rectangle.collidepoint(event.pos):
                     return 30
-                if  medium_rectangle.collidepoint(event.pos):
+                if medium_rectangle.collidepoint(event.pos):
                     return 40
                 if hard_rectangle.collidepoint(event.pos):
                     return 50
@@ -78,9 +78,9 @@ def draw_game_start(screen):
 def draw_game_over(screen):
     game_over_font = pygame.font.Font(None, 120)
     screen.fill(BG_COLOR)
-    winner = 0  # for now
     text_font = pygame.font.Font(None, 90)
-    if winner != 0:
+    winner = False
+    if not winner:
         text = f'Game Won!'
         exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
         exit_text_rectangle = exit_text.get_rect(
@@ -151,7 +151,6 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-            
             if not winner:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
@@ -185,13 +184,9 @@ def main():
                 # Check if board is full == Game over
                 if board.is_full():
                     game_over = True
-                    #Check if there's a winner
+                    # Check if there's a winner
                     if board.check_board():
                         winner = True
-
-        screen.fill(BG_COLOR)
-        board.draw()
-        during_game(screen)
         if game_over:
             pygame.display.update()
             pygame.time.delay(1000)
