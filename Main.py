@@ -152,6 +152,31 @@ def main():
 
             if event.type == pygame.MOUSEBUTTONDOWN and not game_over:
                 x, y = event.pos
+                pass
+
+            if event.type == pygame.KEYDOWN:
+                board.draw()
+                pygame.display.update()
+                if event.key == pygame.K_1:
+                    board.sketch(1)
+                if event.key == pygame.K_2:
+                    board.sketch(2)
+                if event.key == pygame.K_3:
+                    board.sketch(3)
+                if event.key == pygame.K_4:
+                    board.sketch(4)
+                if event.key == pygame.K_5:
+                    board.sketch(5)
+                if event.key == pygame.K_6:
+                    board.sketch(6)
+                if event.key == pygame.K_7:
+                    board.sketch(7)
+                if event.key == pygame.K_8:
+                    board.sketch(8)
+                if event.key == pygame.K_9:
+                    board.sketch(9)
+
+
 
 
 
