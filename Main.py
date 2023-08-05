@@ -145,11 +145,11 @@ def main():
 
     screen.fill(BG_COLOR)
     board = Board(WIDTH, SCREEN_HEIGHT, screen)
-    # board.select(0,0)
-    # testing the select function from board
-    
-    board_values = generate_sudoku(9, removed_cells)
-    board.update_board(board_values)
+ 
+    sudoku_generator = SudokuGenerator(9, removed_cells) # create a sudoku object
+    sudoku_generator.fill_values() # generate a Sudoku with the chosen dificlty level
+    board_values = sudoku_generator.get_board() # get the generated values
+    board.place_number(board_values) # set the generated values to the Board object
     board.draw()
     during_game(screen)
 
