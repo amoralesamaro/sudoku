@@ -153,6 +153,7 @@ def main():
 
             if event.type == pygame.MOUSEBUTTONDOWN and not game_over:
                 x, y = event.pos
+                row, col = board.find_selected_cell()
                 pass
 
             if event.type == pygame.KEYDOWN:
