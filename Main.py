@@ -145,58 +145,57 @@ def main():
     # board.select(0,0) # testing the select function from board
     board.draw()
     during_game(screen)
-    while True:
+
+    while not game_over:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            
+            if not winner:
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    x, y = event.pos
+                    row, col = board.find_selected_cell()
 
-            if event.type == pygame.MOUSEBUTTONDOWN and not game_over:
-                x, y = event.pos
-                row, col = board.find_selected_cell()
-                pass
+                if event.type == pygame.KEYDOWN:
+                    if board.select(row, col):
+                        board.draw()
+                        pygame.display.update()
+                        if event.key == pygame.K_1:
+                            board.sketch(1)
+                        if event.key == pygame.K_2:
+                            board.sketch(2)
+                        if event.key == pygame.K_3:
+                            board.sketch(3)
+                        if event.key == pygame.K_4:
+                            board.sketch(4)
+                        if event.key == pygame.K_5:
+                            board.sketch(5)
+                        if event.key == pygame.K_6:
+                            board.sketch(6)
+                        if event.key == pygame.K_7:
+                            board.sketch(7)
+                        if event.key == pygame.K_8:
+                            board.sketch(8)
+                        if event.key == pygame.K_9:
+                            board.sketch(9)
+                        elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
+                            board.clear()
 
-            if event.type == pygame.KEYDOWN:
-                if board.select(row, col):
-                    board.draw()
-                    pygame.display.update()
-                    if event.key == pygame.K_1:
-                        board.sketch(1)
-                    if event.key == pygame.K_2:
-                        board.sketch(2)
-                    if event.key == pygame.K_3:
-                        board.sketch(3)
-                    if event.key == pygame.K_4:
-                        board.sketch(4)
-                    if event.key == pygame.K_5:
-                        board.sketch(5)
-                    if event.key == pygame.K_6:
-                        board.sketch(6)
-                    if event.key == pygame.K_7:
-                        board.sketch(7)
-                    if event.key == pygame.K_8:
-                        board.sketch(8)
-                    if event.key == pygame.K_9:
-                        board.sketch(9)
+                # Check if board is full == Game over
+                if board.is_full():
+                    game_over = True
+                    #Check if there's a winner
+                    if board.check_board():
+                        winner = True
 
-                    elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
-                        board.clear()
-
-            # Check if board is full == Game over
-            if board.is_full():
-                game_over = True
-                #Check if there's a winner
-                if board.check_board():
-                    winner = True
-
-
-
+        screen.fill(BG_COLOR)
+        board.draw()
+        during_game(screen)
         if game_over:
             pygame.display.update()
             pygame.time.delay(1000)
             draw_game_over(screen)
-
-
 
         pygame.display.update()
 
