@@ -135,6 +135,7 @@ def during_game(screen):
 
 def main():
     game_over = False
+    winner = False
     pygame.init()
     pygame.display.set_caption('Sudoku')
     screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
@@ -155,26 +156,40 @@ def main():
                 pass
 
             if event.type == pygame.KEYDOWN:
-                board.draw()
-                pygame.display.update()
-                if event.key == pygame.K_1:
-                    board.sketch(1)
-                if event.key == pygame.K_2:
-                    board.sketch(2)
-                if event.key == pygame.K_3:
-                    board.sketch(3)
-                if event.key == pygame.K_4:
-                    board.sketch(4)
-                if event.key == pygame.K_5:
-                    board.sketch(5)
-                if event.key == pygame.K_6:
-                    board.sketch(6)
-                if event.key == pygame.K_7:
-                    board.sketch(7)
-                if event.key == pygame.K_8:
-                    board.sketch(8)
-                if event.key == pygame.K_9:
-                    board.sketch(9)
+                if board.select(row, col):
+                    board.draw()
+                    pygame.display.update()
+                    if event.key == pygame.K_1:
+                        board.sketch(1)
+                    if event.key == pygame.K_2:
+                        board.sketch(2)
+                    if event.key == pygame.K_3:
+                        board.sketch(3)
+                    if event.key == pygame.K_4:
+                        board.sketch(4)
+                    if event.key == pygame.K_5:
+                        board.sketch(5)
+                    if event.key == pygame.K_6:
+                        board.sketch(6)
+                    if event.key == pygame.K_7:
+                        board.sketch(7)
+                    if event.key == pygame.K_8:
+                        board.sketch(8)
+                    if event.key == pygame.K_9:
+                        board.sketch(9)
+
+                    elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
+                        board.clear()
+
+            # Check if board is full == Game over
+            if board.is_full():
+                game_over = True
+                #Check if there's a winner
+                if board.check_board():
+                    winner = True
+
+            board.draw()
+            board.update_board()
 
 
 
