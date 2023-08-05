@@ -66,7 +66,7 @@ def draw_game_start(screen):
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if easy_rectangle.collidepoint(event.pos):
                     return 30
-                if medium_rectangle.collidepoint(event.pos):
+                if  medium_rectangle.collidepoint(event.pos):
                     return 40
                 if hard_rectangle.collidepoint(event.pos):
                     return 50
@@ -76,11 +76,11 @@ def draw_game_start(screen):
 
 
 def draw_game_over(screen):
-    game_over_font = pygame.font.Font(None, 65)
+    game_over_font = pygame.font.Font(None, 120)
     screen.fill(BG_COLOR)
-    text_font = pygame.font.Font(None, 50)
-    winner = True
-    if winner:
+    winner = 0  # for now
+    text_font = pygame.font.Font(None, 90)
+    if winner != 0:
         text = f'Game Won!'
         exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
         exit_text_rectangle = exit_text.get_rect(
@@ -131,33 +131,25 @@ def during_game(screen):
     exit_rectangle = exit_surface.get_rect(
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
-    # During the game display the following
-    while True:
-        for event in pygame.event.get():
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if exit_rectangle.collidepoint(event.pos):
-                    # if exit is pressed. Leave the program
-                    sys.exit()
-                if reset_rectangle.collidepoint(event.pos):
-                    # if reset is pressed. Reset to original
-                    Board.reset_to_original()
-                if restart_rectangle.collidepoint(event.pos):
-                    # if restart is pressed. Go to the main menu again
-                    main()
-        pygame.display.update()
-        # Update the display
 
 
 def main():
-    game_over = True
+    game_over = False
     winner = False
     pygame.init()
     pygame.display.set_caption('Sudoku')
     screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
-    draw_game_start(screen)  # Call function to draw the start screen
+
+    # get a difficulty level chosen by the user
+    removed_cells = draw_game_start(screen) 
+
     screen.fill(BG_COLOR)
     board = Board(WIDTH, SCREEN_HEIGHT, screen)
-    # board.select(0,0) # testing the select function from board
+    # board.select(0,0)
+    # testing the select function from board
+    
+    board_values = generate_sudoku(9, removed_cells)
+    board.update_board(board_values)
     board.draw()
     during_game(screen)
 
@@ -166,10 +158,12 @@ def main():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
+            
             if not winner:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
                     row, col = board.find_selected_cell()
+
                 if event.type == pygame.KEYDOWN:
                     if board.select(row, col):
                         board.draw()
@@ -198,9 +192,13 @@ def main():
                 # Check if board is full == Game over
                 if board.is_full():
                     game_over = True
-                    # Check if there's a winner
+                    #Check if there's a winner
                     if board.check_board():
                         winner = True
+
+        screen.fill(BG_COLOR)
+        board.draw()
+        during_game(screen)
         if game_over:
             pygame.display.update()
             pygame.time.delay(1000)
