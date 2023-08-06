@@ -83,9 +83,8 @@ class Board:
         # Called when the user presses the Enter Key
         cell = self.find_selected_cell()
         cell.set_cell_value(str(value))
-        cell.selected = False
         cell.draw()
-
+        cell.selected = False
 
     def reset_to_original(self):
         # Reset all cells in the board to their original values

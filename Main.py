@@ -78,9 +78,9 @@ def draw_game_start(screen):
 def draw_game_over(screen):
     game_over_font = pygame.font.Font(None, 120)
     screen.fill(BG_COLOR)
-    winner = 0  # for now
+    winner = True  # for now
     text_font = pygame.font.Font(None, 90)
-    if winner != 0:
+    if winner:
         text = f'Game Won!'
         exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
         exit_text_rectangle = exit_text.get_rect(
@@ -207,17 +207,18 @@ def main():
                 # Check if board is full == Game over
                 if board.is_full():
                     game_over = True
-                    # Check if there's a winner
-                    if board.check_board():
-                        winner = True
+                    break
 
         screen.fill(BG_COLOR)
         board.draw()
         during_game(screen)
         if game_over:
-            pygame.display.update()
-            pygame.time.delay(1000)
-            draw_game_over(screen)
+            # Check if there's a winner
+            if board.check_board():
+                winner = True
+                pygame.display.update()
+                pygame.time.delay(1000)
+                draw_game_over(screen)
 
         pygame.display.update()
 
