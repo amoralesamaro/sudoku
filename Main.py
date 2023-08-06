@@ -2,9 +2,9 @@
 # Main file
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 import pygame, sys
-from Constants import *
+from constants import *
 from Board import Board
-from Sudoku_generator import *
+from sudoku_generator import *
 
 
 def draw_game_start(screen):

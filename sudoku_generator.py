@@ -54,7 +54,6 @@ class SudokuGenerator:
                 print(col, end=" ")
             print()
 
-
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
     If num is already in the specified row, return False. Otherwise, return True
@@ -105,7 +104,7 @@ class SudokuGenerator:
     def valid_in_box(self, row_start, col_start, num):
         for i in range(3):
             for j in range(3):
-                if self.board[int(row_start+i)][int(col_start+j)] == num:
+                if self.board[int(row_start + i)][int(col_start + j)] == num:
                     return False
         return True
 
@@ -122,7 +121,7 @@ class SudokuGenerator:
 
     def is_valid(self, row, col, num):
         if self.valid_in_col(col, num) and self.valid_in_row(row, num):
-            if self.valid_in_box(((row//3)*3), ((col//3)*3), num):
+            if self.valid_in_box(((row // 3) * 3), ((col // 3) * 3), num):
                 return True
         return False
 
@@ -141,9 +140,9 @@ class SudokuGenerator:
         for i in range(3):
             for j in range(3):
                 num = random.randint(1, 9)
-                while not self.is_valid(row_start+i, col_start+j, num):
+                while not self.is_valid(row_start + i, col_start + j, num):
                     num = random.randint(1, 9)
-                self.board[row_start + i][col_start+j] = num
+                self.board[row_start + i][col_start + j] = num
 
     '''
     Fills the three boxes along the main diagonal of the board
