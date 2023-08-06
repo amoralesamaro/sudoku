@@ -65,11 +65,11 @@ def draw_game_start(screen):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if easy_rectangle.collidepoint(event.pos):
-                    return 30
+                    return EASY_VALUE
                 if  medium_rectangle.collidepoint(event.pos):
-                    return 40
+                    return MEDIUM_VALUE
                 if hard_rectangle.collidepoint(event.pos):
-                    return 50
+                    return HARD_VALUE
                     # checks if the mouse is on the easy button
                     # if the mouse is on the easy button, return to the main
         pygame.display.update()
@@ -162,7 +162,10 @@ def main():
             if not winner:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
-                    row, col = board.find_selected_cell()
+                    row = y // SQUARE_SIZE
+                    col = x // SQUARE_SIZE
+                    if board.select(row,col):
+                        pass
 
                 if event.type == pygame.KEYDOWN:
                     if board.select(row, col):
