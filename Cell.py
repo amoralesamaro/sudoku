@@ -36,7 +36,7 @@ class Cell:
         # draw the value of the cell
         if self.cell_value != '0':
             num_font = pygame.font.Font(None, NUM_FONT)
-            num_surf = num_font.render(str(self.cell_value), 0, NUM_COLOR)
+            num_surf = num_font.render(str(self.cell_value), 0, LINE_COLOR)
 
         # 3. specify the location
         if self.selected:
