@@ -141,10 +141,10 @@ class Board:
         values = set()
         for col in range(9):
             value = self.cells[row][col].cell_value
-            if value != 0:
+            if value != '0':
                 if value in values:
                     return False
-                value.add(value)
+                values.add(value)
 
         return True
 

@@ -75,10 +75,9 @@ def draw_game_start(screen):
         pygame.display.update()
 
 
-def draw_game_over(screen):
+def draw_game_over(screen, winner):
     game_over_font = pygame.font.Font(None, 120)
     screen.fill(BG_COLOR)
-    winner = True  # for now
     text_font = pygame.font.Font(None, 90)
     if winner:
         text = f'Game Won!'
@@ -202,25 +201,20 @@ def main():
                         board.place_number(value_to_place)
 
                     # if event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
-                        # board.clear()
+                    # board.clear()
 
                 # Check if board is full == Game over
                 if board.is_full():
-                    game_over = True
-                    break
+                    # Check if there's a winner
+                    if board.check_board():
+                        winner = True  # board.check_board()
+                    else:
+                        winner = False
+                    pygame.display.update()
+                    pygame.time.delay(1000)
+                    draw_game_over(screen, winner)
 
-        screen.fill(BG_COLOR)
-        board.draw()
-        during_game(screen)
-        if game_over:
-            # Check if there's a winner
-            if board.check_board():
-                winner = True
-                pygame.display.update()
-                pygame.time.delay(1000)
-                draw_game_over(screen)
-
-        pygame.display.update()
+            pygame.display.update()
 
 
 if __name__ == '__main__':
