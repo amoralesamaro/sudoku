@@ -2,7 +2,7 @@
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 import pygame
-from Constants import *
+from constants import *
 from Cell import Cell
 
 

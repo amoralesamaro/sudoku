@@ -3,7 +3,7 @@
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 
 import pygame, sys
-from Constants import *
+from constants import *
 
 
 class Cell:
