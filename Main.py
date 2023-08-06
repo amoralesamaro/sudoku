@@ -130,6 +130,16 @@ def during_game(screen):
     exit_rectangle = exit_surface.get_rect(
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if reset_rectangle.collidepoint(event.pos):
+                    Board.reset_to_original()
+                if restart_rectangle.collidepoint(event.pos):
+                    main()
+                if exit_rectangle.collidepoint(event.pos):
+                    sys.exit()
+
 
 
 def main():
