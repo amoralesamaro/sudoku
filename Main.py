@@ -196,13 +196,13 @@ def main():
                         board.sketch(8)
                     elif event.key == pygame.K_9:
                         board.sketch(9)
-                    elif event.key == pygame.K_RETURN or event.key == pygame.K_KP_ENTER:
-                        value_to_place = board.get_selected_value()
-                        if value_to_place:
-                            board.place_number(value_to_place)
 
-                    elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
-                        board.clear()
+                    value_to_place = board.get_selected_value()
+                    if value_to_place:
+                        board.place_number(value_to_place)
+
+                    # if event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
+                        # board.clear()
 
                 # Check if board is full == Game over
                 if board.is_full():
