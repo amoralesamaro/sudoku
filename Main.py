@@ -142,6 +142,7 @@ def during_game(screen):
                     board.clear()
         pygame.display.update()
 
+
 def main():
     game_over = False
     winner = False
