@@ -131,7 +131,16 @@ def during_game(screen):
     exit_rectangle = exit_surface.get_rect(
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
-
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if exit_rectangle.collidepoint(event.pos):
+                    sys.exit()
+                if restart_rectangle.collidepoint(event.pos):
+                    main()
+                if reset_rectangle.collidepoint(event.pos):
+                    board.clear()
+        pygame.display.update()
 
 def main():
     game_over = False
@@ -196,13 +205,12 @@ def main():
                         board.sketch(8)
                     elif event.key == pygame.K_9:
                         board.sketch(9)
-
                     value_to_place = board.get_selected_value()
                     if value_to_place:
                         board.place_number(value_to_place)
 
-                    # if event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
-                        # board.clear()
+                    elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
+                        board.clear()
 
                 # Check if board is full == Game over
                 if board.is_full():
