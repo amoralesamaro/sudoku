@@ -76,14 +76,14 @@ def draw_game_start(screen):
 
 
 def draw_game_over(screen, winner):
-    game_over_font = pygame.font.Font(None, 65)
+    game_over_font = pygame.font.Font(None, 75)
     screen.fill(BG_COLOR)
-    text_font = pygame.font.Font(None, 45)
+    text_font = pygame.font.Font(None, 50)
     if winner:
         text = f'Game Won!'
         exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
         exit_text_rectangle = exit_text.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 180))
+            center=(WIDTH // 2, HEIGHT // 2 + 60))
         exit_surface = pygame.Surface((exit_text.get_size()[0] + 20, exit_text.get_size()[1] + 20))
         exit_surface.fill(ORANGE_COLOR)
         exit_surface.blit(exit_text, (10, 10))
@@ -92,14 +92,14 @@ def draw_game_over(screen, winner):
         text = f'Game Over :('
         restart_text = text_font.render('RESTART', 0, WHITE_COLOR)
         restart_text_rectangle = restart_text.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 180))
+            center=(WIDTH // 2, HEIGHT // 2 + 60))
         restart_surface = pygame.Surface((restart_text.get_size()[0] + 20, restart_text.get_size()[1] + 20))
         restart_surface.fill(ORANGE_COLOR)
         restart_surface.blit(restart_text, (10, 10))
         screen.blit(restart_surface, restart_text_rectangle)
     game_over_text = game_over_font.render(text, 0, LINE_COLOR)
     game_over_rectangle = game_over_text.get_rect(
-        center=(WIDTH // 2, HEIGHT // 2 - 100))
+        center=(WIDTH // 2, HEIGHT // 2 - 40))
     screen.blit(game_over_text, game_over_rectangle)
 
 
@@ -130,7 +130,7 @@ def during_game(screen):
     exit_rectangle = exit_surface.get_rect(
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60))
     screen.blit(exit_border, exit_rectangle)
-    while True:
+    '''while True:
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if reset_rectangle.collidepoint(event.pos):
@@ -138,8 +138,8 @@ def during_game(screen):
                 if restart_rectangle.collidepoint(event.pos):
                     main()
                 if exit_rectangle.collidepoint(event.pos):
-                    sys.exit()
-        pygame.display.update()
+                        sys.exit()
+        pygame.display.update()'''
 
 
 def main():
@@ -221,7 +221,7 @@ def main():
                     else:
                         winner = False
                     pygame.display.update()
-                    pygame.time.delay(1000)
+                    pygame.time.delay(900)
                     draw_game_over(screen, winner)
 
             pygame.display.update()
