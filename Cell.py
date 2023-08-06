@@ -45,7 +45,7 @@ class Cell:
                              pygame.Rect(self.col * CELL_SIZE + 2, self.row * CELL_SIZE + 2,
                              CELL_SIZE - 4, CELL_SIZE - 4), LINE_WIDTH)
             num_font = pygame.font.Font(None, NUM_FONT)
-            num_surf = num_font.render(str(self.sketched_value), 0, NUM_COLOR)
+            num_surf = num_font.render(str(self.sketched_value), 0, GRAY_COLOR)
 
         if self.cell_value != '0' or self.sketched_value != '0':
             num_rect = num_surf.get_rect(center=(
