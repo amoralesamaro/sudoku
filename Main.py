@@ -139,7 +139,7 @@ def during_game(screen):
                     main()
                 if exit_rectangle.collidepoint(event.pos):
                     sys.exit()
-        pygame.display.update()
+        pygame.display.update() #HOLA
 
 
 def main():
