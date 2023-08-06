@@ -76,9 +76,9 @@ def draw_game_start(screen):
 
 
 def draw_game_over(screen, winner):
-    game_over_font = pygame.font.Font(None, 120)
+    game_over_font = pygame.font.Font(None, 65)
     screen.fill(BG_COLOR)
-    text_font = pygame.font.Font(None, 90)
+    text_font = pygame.font.Font(None, 45)
     if winner:
         text = f'Game Won!'
         exit_text = text_font.render('EXIT', 0, WHITE_COLOR)
@@ -139,7 +139,7 @@ def during_game(screen):
                     main()
                 if exit_rectangle.collidepoint(event.pos):
                     sys.exit()
-        pygame.display.update() #HOLA
+        pygame.display.update()
 
 
 def main():
