@@ -2,9 +2,9 @@
 # Main file
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 import pygame, sys
-from constants import *
+from Constants import *
 from Board import Board
-from sudoku_generator import SudokuGenerator
+from Sudoku_generator import *
 
 
 def draw_game_start(screen):
@@ -65,11 +65,11 @@ def draw_game_start(screen):
                 sys.exit()
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if easy_rectangle.collidepoint(event.pos):
-                    return EASY_VALUE
-                if  medium_rectangle.collidepoint(event.pos):
-                    return MEDIUM_VALUE
+                    return 30
+                if medium_rectangle.collidepoint(event.pos):
+                    return 40
                 if hard_rectangle.collidepoint(event.pos):
-                    return HARD_VALUE
+                    return 50
                     # checks if the mouse is on the easy button
                     # if the mouse is on the easy button, return to the main
         pygame.display.update()
@@ -141,61 +141,73 @@ def main():
     screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
 
     # get a difficulty level chosen by the user
-    removed_cells = draw_game_start(screen) 
+    removed_cells = draw_game_start(screen)
 
     screen.fill(BG_COLOR)
     board = Board(WIDTH, SCREEN_HEIGHT, screen)
- 
-    sudoku_generator = SudokuGenerator(9, removed_cells) # create a sudoku object
-    sudoku_generator.fill_values() # generate a Sudoku with the chosen dificlty level
-    board_values = sudoku_generator.get_board() # get the generated values
-    board.place_number(board_values) # set the generated values to the Board object
+
+    # create a sudoku object
+    game = generate_sudoku(9, removed_cells)
+
+    for i, row in enumerate(game):
+        for j, item in enumerate(row):
+            if item != '0':
+                # send i,j and item to board
+                board.set_cell_value(i, j, str(item))
+
+    # set the generated values to the Board object
     board.draw()
+
     during_game(screen)
+
+    pygame.display.update()
 
     while not game_over:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
                 sys.exit()
-            
+
             if not winner:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
-                    row = y // SQUARE_SIZE
-                    col = x // SQUARE_SIZE
-                    if board.select(row,col):
-                        pass
+
+                    # check if the function is not None
+                    if board.click(x, y):
+                        row, col = board.click(x, y)
+                        board.select(row, col)
 
                 if event.type == pygame.KEYDOWN:
-                    if board.select(row, col):
-                        board.draw()
-                        pygame.display.update()
-                        if event.key == pygame.K_1:
-                            board.sketch(1)
-                        elif event.key == pygame.K_2:
-                            board.sketch(2)
-                        elif event.key == pygame.K_3:
-                            board.sketch(3)
-                        elif event.key == pygame.K_4:
-                            board.sketch(4)
-                        elif event.key == pygame.K_5:
-                            board.sketch(5)
-                        elif event.key == pygame.K_6:
-                            board.sketch(6)
-                        elif event.key == pygame.K_7:
-                            board.sketch(7)
-                        elif event.key == pygame.K_8:
-                            board.sketch(8)
-                        elif event.key == pygame.K_9:
-                            board.sketch(9)
-                        elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
-                            board.clear()
+                    if event.key == pygame.K_1:
+                        board.sketch(1)
+                    elif event.key == pygame.K_2:
+                        board.sketch(2)
+                    elif event.key == pygame.K_3:
+                        board.sketch(3)
+                    elif event.key == pygame.K_4:
+                        board.sketch(4)
+                    elif event.key == pygame.K_5:
+                        board.sketch(5)
+                    elif event.key == pygame.K_6:
+                        board.sketch(6)
+                    elif event.key == pygame.K_7:
+                        board.sketch(7)
+                    elif event.key == pygame.K_8:
+                        board.sketch(8)
+                    elif event.key == pygame.K_9:
+                        board.sketch(9)
+                    elif event.key == pygame.K_RETURN or event.key == pygame.K_KP_ENTER:
+                        value_to_place = board.get_selected_value()
+                        if value_to_place:
+                            board.place_number(value_to_place)
+
+                    elif event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE:
+                        board.clear()
 
                 # Check if board is full == Game over
                 if board.is_full():
                     game_over = True
-                    #Check if there's a winner
+                    # Check if there's a winner
                     if board.check_board():
                         winner = True
 

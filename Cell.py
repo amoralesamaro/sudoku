@@ -3,7 +3,7 @@
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 
 import pygame, sys
-from constants import *
+from Constants import *
 
 
 class Cell:
@@ -34,18 +34,20 @@ class Cell:
 
 
         # draw the value of the cell
-        num_font = pygame.font.Font(None, NUM_FONT)
-        num_surf = num_font.render(self.cell_value, 0, NUM_COLOR)
-        # 3. specify the location
+        if self.cell_value != '0':
+            num_font = pygame.font.Font(None, NUM_FONT)
+            num_surf = num_font.render(str(self.cell_value), 0, NUM_COLOR)
 
+        # 3. specify the location
         if self.selected:
             # draw a red rectangle around selected cell
             pygame.draw.rect(self.screen, RED,
-                             pygame.Rect(self.col * CELL_SIZE, self.row * CELL_SIZE,
-                             CELL_SIZE, CELL_SIZE), LINE_WIDTH)
-            self.selected = False
+                             pygame.Rect(self.col * CELL_SIZE + 2, self.row * CELL_SIZE + 2,
+                             CELL_SIZE - 4, CELL_SIZE - 4), LINE_WIDTH)
+            num_font = pygame.font.Font(None, NUM_FONT)
+            num_surf = num_font.render(str(self.sketched_value), 0, NUM_COLOR)
 
-        if self.cell_value != 0:
+        if self.cell_value != '0' or self.sketched_value != '0':
             num_rect = num_surf.get_rect(center=(
                 self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
                 self.row * CELL_SIZE + CELL_SIZE // 2))  # y coordinate

@@ -2,7 +2,7 @@
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 import pygame
-from constants import *
+from Constants import *
 from Cell import Cell
 
 
@@ -39,10 +39,15 @@ class Board:
         for i in range(1, 9):
             pygame.draw.line(self.screen, LINE_COLOR, (HEIGHT_BOX * i, 0), (HEIGHT_BOX * i, HEIGHT), LINE_WIDTH_BOX)
 
+        for row in self.cells:
+            for cell in row:
+                cell.draw()
+
     def select(self, row, col):
         # Marks the cell at (row,col) in the board as the current selected cell
         # Once a cell has been selected
         # The user can edit its value or sketched value
+
         self.cells[row][col].selected = True
         self.cells[row][col].draw()
 
@@ -50,9 +55,9 @@ class Board:
         # If a tuple (x,y) coordinates within the displayed board
 
         # This function returns a tuple of the (row,col) of the cell which was clicked.
-        row = y // SQUARE_SIZE
-        col = x // SQUARE_SIZE
-        if 0 <= row < 9 and 0 <= col < 9:
+        row = y // CELL_SIZE
+        col = x // CELL_SIZE
+        if 0 <= row < 9 and 0 <= col < 9 and self.cells[row][col].cell_value == '0':
             return row, col
         else:
             # Otherwise, the function returns None
@@ -62,26 +67,23 @@ class Board:
         # Clears the value cell
         # Note that the user can only remove the cell values
         # and sketched value that are filled by themselves
-        row, col = self.find_selected_cell()
-        if row or col:
-            self.cells[row][col].set_cell_value('0')
-            self.cells[row][col].draw()
+        cell = self.find_selected_cell()
+        cell.set_cell_value('0')
+        cell.draw()
 
     def sketch(self, value):
         # sets the sketched value of the current selected cell equal to user entered value
         # It will be displayed in the top left corner of the cell using the draw() function
-        row, col = self.find_selected_cell()
-        if row or col:
-            self.cells[row][col].set_checked_value(value)
-            self.cells[row][col].draw()
+        cell = self.find_selected_cell()
+        cell.set_checked_value(str(value))
+        cell.draw()
 
     def place_number(self, value):
         # Sets the value of the current selected cell equal to user entered value
         # Called when the user presses the Enter Key
-        row, col = self.find_selected_cell()
-        if row or col:
-            self.cells[row][col].set_cell_value(value)
-            self.cells[row][col].draw()
+        cell = self.find_selected_cell()
+        cell.set_cell_value(str(value))
+        cell.draw()
 
     def reset_to_original(self):
         # Reset all cells in the board to their original values
@@ -116,7 +118,7 @@ class Board:
             for col in range(9):
                 if self.cells[row][col].cell_value == '0':
                     return row, col
-        return None, None
+        return None
 
     def check_board(self):
         # Check whether the Sudoku board is solved correctly
@@ -126,7 +128,7 @@ class Board:
                     return False
         return True
 
-    def is_valid_(self, row, col):
+    def is_valid(self, row, col):
         # check if the current cell value is valid within its row, col and box
         return (self.is_valid_row(row) and
                 self.is_valid_col(col) and
@@ -173,6 +175,21 @@ class Board:
         return True
 
     def find_selected_cell(self):
-        x, y = pygame.mouse.get_pos()
-        row, col = self.click(x, y)
-        return row, col
+        for row in self.cells:
+            for cell in row:
+                if cell.selected:
+                    return cell
+
+    def get_selected_value(self):
+        cell = self.find_selected_cell()
+
+        # returns cell's value from selected cell
+        if cell:
+            return cell.cell_value if cell.cell_value != '0' else cell.sketched_value
+        else:
+            return None
+
+    def set_cell_value(self, x, y, value):
+        self.cells[x][y].set_cell_value(value)
+
+
