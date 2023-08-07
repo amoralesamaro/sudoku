@@ -32,24 +32,46 @@ class Cell:
         # Otherwise, no value is displayed in the cell
         # the cell is outlined red if it is currently selected.
 
+        pygame.draw.rect(
+            self.screen,
+            BG_COLOR,
+            pygame.Rect(
+                self.col * CELL_SIZE + 2,
+                self.row * CELL_SIZE + 2,
+                CELL_SIZE - 4,
+                CELL_SIZE - 4,
+            ),
+            0,
+        )
 
-        # draw the value of the cell
-        if self.cell_value != '0':
-            num_font = pygame.font.Font(None, NUM_FONT)
-            num_surf = num_font.render(str(self.cell_value), 0, NUM_COLOR)
-
-        # 3. specify the location
         if self.selected:
             # draw a red rectangle around selected cell
-            pygame.draw.rect(self.screen, RED,
-                             pygame.Rect(self.col * CELL_SIZE + 2, self.row * CELL_SIZE + 2,
-                             CELL_SIZE - 4, CELL_SIZE - 4), LINE_WIDTH)
+            pygame.draw.rect(
+                self.screen,
+                RED,
+                pygame.Rect(
+                    self.col * CELL_SIZE + 2,
+                    self.row * CELL_SIZE + 2,
+                    CELL_SIZE - 4,
+                    CELL_SIZE - 4,
+                ),
+                LINE_WIDTH,
+            )
+
+        num_surf = None
+        # draw the value of the cell
+        if self.cell_value != "0":
             num_font = pygame.font.Font(None, NUM_FONT)
-            num_surf = num_font.render(str(self.sketched_value), 0, NUM_COLOR)
+            num_surf = num_font.render(str(self.cell_value), 0, NUM_COLOR)
+        elif self.sketched_value != "0":
+            num_font = pygame.font.Font(None, NUM_FONT)
+            num_surf = num_font.render(str(self.sketched_value), 0, RED)
 
-        if self.cell_value != '0' or self.sketched_value != '0':
-            num_rect = num_surf.get_rect(center=(
-                self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
-                self.row * CELL_SIZE + CELL_SIZE // 2))  # y coordinate
+        if num_surf:
+            num_rect = num_surf.get_rect(
+                center=(
+                    self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
+                    self.row * CELL_SIZE + CELL_SIZE // 2,
+                )
+            )  # y coordinate
             self.screen.blit(num_surf, num_rect)
-
