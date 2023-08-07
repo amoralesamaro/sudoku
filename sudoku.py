@@ -94,6 +94,7 @@ def draw_game_over(screen, winner):
         for event in pygame.event.get():
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if exit_text_rectangle.collidepoint(event.pos):
+                    pygame.quit()
                     sys.exit()
         pygame.display.update()
     else:
@@ -112,7 +113,7 @@ def draw_game_over(screen, winner):
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if restart_text_rectangle.collidepoint(event.pos):
                     main()
-        pygame.display.update()
+        pygame.display.update() #HOLA
     game_over_text = game_over_font.render(text, 0, LINE_COLOR)
     game_over_rectangle = game_over_text.get_rect(
         center=(WIDTH // 2, HEIGHT // 2 - 100)
@@ -168,7 +169,7 @@ def main():
     board = Board(WIDTH, SCREEN_HEIGHT, screen)
 
     # create a sudoku object
-    game = generate_sudoku(9, removed_cells)
+    game = generate_sudoku(9, 1)
 
     for i, row in enumerate(game):
         for j, item in enumerate(row):
