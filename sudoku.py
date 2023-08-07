@@ -120,8 +120,17 @@ def draw_game_over(screen, winner):
     screen.blit(game_over_text, game_over_rectangle)
 
 
-def during_game(screen):
-    # Creation of the three options during the game
+def main():
+    game_over = False
+    winner = False
+    pygame.init()
+    pygame.display.set_caption("Sudoku")
+    screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
+
+    # get a difficulty level chosen by the user
+    removed_cells = draw_game_start(screen)
+
+    screen.fill(BG_COLOR)
     button_font = pygame.font.Font(None, 40)
     # Reset:
     reset_surface = button_font.render("RESET", 0, WHITE_COLOR)
@@ -156,31 +165,6 @@ def during_game(screen):
         center=(WIDTH // 2 + 140, SCREEN_HEIGHT - 60)
     )
     screen.blit(exit_border, exit_rectangle)
-
-    '''while True:
-        for event in pygame.event.get():
-            if event.type == pygame.MOUSEBUTTONDOWN:
-                if reset_rectangle.collidepoint(event.pos):
-                    Board.reset_to_original()
-                if restart_rectangle.collidepoint(event.pos):
-                    main()
-                if exit_rectangle.collidepoint(event.pos):
-                    pygame.quit()
-                    sys.exit()
-        pygame.display.update()'''
-
-
-def main():
-    game_over = False
-    winner = False
-    pygame.init()
-    pygame.display.set_caption("Sudoku")
-    screen = pygame.display.set_mode((WIDTH, SCREEN_HEIGHT))
-
-    # get a difficulty level chosen by the user
-    removed_cells = draw_game_start(screen)
-
-    screen.fill(BG_COLOR)
     board = Board(WIDTH, SCREEN_HEIGHT, screen)
 
     # create a sudoku object
@@ -195,7 +179,7 @@ def main():
     # set the generated values to the Board object
     board.draw()
 
-    during_game(screen)
+    #during_game(screen)
 
     pygame.display.update()
 
@@ -209,6 +193,13 @@ def main():
                     if coordinates:
                         row, col = coordinates
                         board.select(row, col)
+                    if reset_rectangle.collidepoint(event.pos):
+                        board.reset_to_original()
+                    if restart_rectangle.collidepoint(event.pos):
+                        main()
+                    if exit_rectangle.collidepoint(event.pos):
+                        pygame.quit()
+                        sys.exit()
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_1:
                         board.sketch(1)
@@ -246,7 +237,7 @@ def main():
             else:
                 screen.fill(BG_COLOR)
                 board.draw()
-                during_game(screen)
+                #during_game(screen)
                 draw_game_over(screen, winner)
 
         pygame.display.update()
