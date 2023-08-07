@@ -2,6 +2,7 @@
 # Main file
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 import pygame, sys
+
 from constants import *
 from board import Board
 from sudoku_generator import *
@@ -83,7 +84,7 @@ def draw_game_over(screen, winner):
     if winner:
         text = f"Game Won!"
         exit_text = text_font.render("EXIT", 0, WHITE_COLOR)
-        exit_text_rectangle = exit_text.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 180))
+        exit_text_rectangle = exit_text.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 150))
         exit_surface = pygame.Surface(
             (exit_text.get_size()[0] + 20, exit_text.get_size()[1] + 20)
         )
@@ -94,7 +95,7 @@ def draw_game_over(screen, winner):
         text = f"Game Over :("
         restart_text = text_font.render("RESTART", 0, WHITE_COLOR)
         restart_text_rectangle = restart_text.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 180)
+            center=(WIDTH // 2, HEIGHT // 2 + 150)
         )
         restart_surface = pygame.Surface(
             (restart_text.get_size()[0] + 20, restart_text.get_size()[1] + 20)
@@ -146,6 +147,18 @@ def during_game(screen):
     )
     screen.blit(exit_border, exit_rectangle)
 
+    '''while True:
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if reset_rectangle.collidepoint(event.pos):
+                    Board.reset_to_original()
+                if restart_rectangle.collidepoint(event.pos):
+                    main()
+                if exit_rectangle.collidepoint(event.pos):
+                    pygame.quit()
+                    sys.exit()
+        pygame.display.update()'''
+
 
 def main():
     game_over = False
@@ -178,21 +191,14 @@ def main():
 
     while True:
         for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-                sys.exit()
-
             if not game_over:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     x, y = event.pos
-
                     # check if the function is not None
                     coordinates = board.click(x, y)
-
                     if coordinates:
                         row, col = coordinates
                         board.select(row, col)
-
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_1:
                         board.sketch(1)
@@ -217,7 +223,7 @@ def main():
                         if value_to_place:
                             board.place_number(value_to_place)
                     elif (
-                        event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE
+                            event.key == pygame.K_DELETE or event.key == pygame.K_BACKSPACE
                     ):
                         board.clear()
 
