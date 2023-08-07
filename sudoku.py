@@ -91,6 +91,11 @@ def draw_game_over(screen, winner):
         exit_surface.fill(ORANGE_COLOR)
         exit_surface.blit(exit_text, (10, 10))
         screen.blit(exit_surface, exit_text_rectangle)
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if exit_text_rectangle.collidepoint(event.pos):
+                    sys.exit()
+        pygame.display.update()
     else:
         text = f"Game Over :("
         restart_text = text_font.render("RESTART", 0, WHITE_COLOR)
@@ -103,6 +108,11 @@ def draw_game_over(screen, winner):
         restart_surface.fill(ORANGE_COLOR)
         restart_surface.blit(restart_text, (10, 10))
         screen.blit(restart_surface, restart_text_rectangle)
+        for event in pygame.event.get():
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if restart_text_rectangle.collidepoint(event.pos):
+                    main()
+        pygame.display.update()
     game_over_text = game_over_font.render(text, 0, LINE_COLOR)
     game_over_rectangle = game_over_text.get_rect(
         center=(WIDTH // 2, HEIGHT // 2 - 100)
