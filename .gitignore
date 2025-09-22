@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+
+# VSCode settings
+.vscode/
+
+# OS-specific files
+.DS_Store
+
+# Build / logs
+*.log
+
+# Environment files 
+.env
+.env.*
+
+# Project Specifications
+Project_4.pdf

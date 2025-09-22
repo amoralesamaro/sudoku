@@ -2,7 +2,11 @@
 # Class Cell
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
 
-import pygame, sys
+try:
+    import pygame
+except Exception:
+    pygame = None
+
 from constants import *
 
 
@@ -11,8 +15,12 @@ class Cell:
     # There are 81 Cells in a Board
     def __init__(self, value, row, col, screen):
         # Constructor for the Cell class
-        self.cell_value = value
-        self.sketched_value = value
+        # store values as strings for consistency with board
+        self.cell_value = str(value)
+        # default sketched value is '0' unless a nonzero initial value is provided
+        self.sketched_value = (
+            "0" if str(value) == "0" or str(value) == "-" else str(value)
+        )
         self.row = row
         self.col = col
         self.screen = screen
@@ -64,14 +72,23 @@ class Cell:
             num_font = pygame.font.Font(None, NUM_FONT)
             num_surf = num_font.render(str(self.cell_value), 0, LINE_COLOR)
         elif self.sketched_value != "0":
-            num_font = pygame.font.Font(None, NUM_FONT)
-            num_surf = num_font.render(str(self.sketched_value), 0, RED)
+            sketch_font = pygame.font.Font(None, int(NUM_FONT * 0.7))
+            num_surf = sketch_font.render(str(self.sketched_value), 0, (128, 128, 128))
+            num_rect = num_surf.get_rect(
+                center=(
+                    self.col * CELL_SIZE + CELL_SIZE // 3,
+                    self.row * CELL_SIZE + CELL_SIZE // 3,
+                )
+            )
+            self.screen.blit(num_surf, num_rect)
+
+            return
 
         if num_surf:
             num_rect = num_surf.get_rect(
                 center=(
                     self.col * CELL_SIZE + CELL_SIZE // 2,  # x coordinate
-                    self.row * CELL_SIZE + CELL_SIZE // 2,
+                    self.row * CELL_SIZE + CELL_SIZE // 2,  # y coordinate
                 )
-            )  # y coordinate
+            )
             self.screen.blit(num_surf, num_rect)

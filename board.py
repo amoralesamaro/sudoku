@@ -1,7 +1,11 @@
 # Class board
 # Project 4
 # Members: Maria Moncada, Alexis Morales, Grecia Ocando, Carlos Felipe
-import pygame
+try:
+    import pygame
+except Exception:
+    pygame = None
+
 from constants import *
 from cell import Cell
 
@@ -9,15 +13,20 @@ from cell import Cell
 class Board:
     # The class represents an entire Sudoku board.
     # A board object has 81 cell objects
-    def __init__(self, width, height, screen):  # difficulty
+    def __init__(self, width, height, screen, difficulty=None):  # difficulty
         # Constructor for the Board class
         # Screen is a window from PyGame
         # difficulty is a variable to indicate if the user chose easy, medium, or hard
         self.width = width
         self.height = height
         self.screen = screen
+        # store difficulty (not required for core logic, but useful later)
+        self.difficulty = difficulty
         # self.difficulty = difficulty
+        # underlying board stores strings for compatibility with Cell
         self.board = [["0" for i in range(9)] for j in range(9)]
+        # original holds which cells are givens (not editable)
+        self.original = [[False for _ in range(9)] for _ in range(9)]
         self.cells = [
             [Cell(self.board[i][j], i, j, screen) for j in range(9)] for i in range(9)
         ]
@@ -26,12 +35,13 @@ class Board:
         # Draws an outline of the Sudoku grid
         # Bold lines to delineate 3x3 boxes
         # Draws every cell on this board
+        # draw the bold lines for 3x3 boxes
         for i in range(1, 3):
             pygame.draw.line(
                 self.screen,
                 LINE_COLOR,
-                (0, SQUARE_SIZE * i),
-                (WIDTH, SQUARE_SIZE * i),
+                (0, SQUARE_SIZE // 3 * i),
+                (WIDTH, SQUARE_SIZE // 3 * i),
                 LINE_WIDTH,
             )
         # draw vertical
@@ -39,26 +49,28 @@ class Board:
             pygame.draw.line(
                 self.screen,
                 LINE_COLOR,
-                (SQUARE_SIZE * i, 0),
-                (SQUARE_SIZE * i, HEIGHT),
+                (SQUARE_SIZE // 3 * i, 0),
+                (SQUARE_SIZE // 3 * i, HEIGHT),
                 LINE_WIDTH,
             )
         # draw in the square the rows
-        for i in range(1, 9):
+        # draw the thinner grid lines for each cell row
+        for i in range(1, BOARD_ROWS):
             pygame.draw.line(
                 self.screen,
                 LINE_COLOR,
-                (0, WIDTH_BOX * i),
-                (WIDTH, WIDTH_BOX * i),
+                (0, i * WIDTH_BOX),
+                (WIDTH, i * WIDTH_BOX),
                 LINE_WIDTH_BOX,
             )
         # draw in the square the columns
-        for i in range(1, 9):
+        # draw the thinner grid lines for each cell column
+        for i in range(1, BOARD_COLS):
             pygame.draw.line(
                 self.screen,
                 LINE_COLOR,
-                (HEIGHT_BOX * i, 0),
-                (HEIGHT_BOX * i, HEIGHT),
+                (i * HEIGHT_BOX, 0),
+                (i * HEIGHT_BOX, HEIGHT),
                 LINE_WIDTH_BOX,
             )
 
@@ -85,7 +97,7 @@ class Board:
         # This function returns a tuple of the (row,col) of the cell which was clicked.
         row = y // CELL_SIZE
         col = x // CELL_SIZE
-        if 0 <= row < 9 and 0 <= col < 9 and self.cells[row][col].cell_value == "0":
+        if 0 <= row < 9 and 0 <= col < 9:
             return row, col
         else:
             # Otherwise, the function returns None
@@ -97,6 +109,9 @@ class Board:
         # and sketched value that are filled by themselves
         cell = self.find_selected_cell()
         if cell:
+            # don't clear givens
+            if self.original[cell.row][cell.col]:
+                return
             cell.set_cell_value("0")
             cell.set_checked_value("0")
             cell.draw()
@@ -106,6 +121,9 @@ class Board:
         # It will be displayed in the top left corner of the cell using the draw() function
         cell = self.find_selected_cell()
         if cell:
+            # don't sketch on givens
+            if self.original[cell.row][cell.col]:
+                return
             cell.set_checked_value(str(value))
             cell.draw()
 
@@ -114,6 +132,10 @@ class Board:
         # Called when the user presses the Enter Key
         cell = self.find_selected_cell()
         if cell:
+            # don't change givens
+            if self.original[cell.row][cell.col]:
+                return
+            # if there's a sketched value, commit it; otherwise place the provided value
             cell.set_cell_value(str(value))
             cell.selected = False
             cell.draw()
@@ -123,10 +145,15 @@ class Board:
         # (0 if cleared, otherwise the corresponding digit)
         for row in range(9):
             for col in range(9):
-                if self.board[row][col] == "0":
+                if self.original[row][col]:
+                    # restore given
+                    self.cells[row][col].set_cell_value(self.board[row][col])
+                    self.cells[row][col].set_checked_value("0")
+                else:
+                    # clear user-entered
                     self.cells[row][col].set_cell_value("0")
                     self.cells[row][col].set_checked_value("0")
-                    self.cells[row][col].draw()
+                self.cells[row][col].draw()
 
     def is_full(self):
         # Returns a Boolean value indicating whether the board is full or not
@@ -141,8 +168,8 @@ class Board:
         # Updates the underlying 2D board with the values in all cells
         for row in range(9):
             for col in range(9):
-                self.board[row][col] = self.cells[row][col].cell_value
-        pass
+                # store values as strings to match other code
+                self.board[row][col] = str(self.cells[row][col].cell_value)
 
     def find_empty(self):
         # Finds an empty cell and returns its row and col as a tuple
@@ -174,7 +201,8 @@ class Board:
         values_set = set()
         for col in range(9):
             value = self.cells[row][col].cell_value
-            if value != 0:
+            # only consider non-empty cells
+            if value != "0":
                 if value in values_set:
                     return False
                 values_set.add(value)
@@ -186,7 +214,7 @@ class Board:
         values = set()
         for row in range(9):
             value = self.cells[row][col].cell_value
-            if value != 0:
+            if value != "0":
                 if value in values:
                     return False
                 values.add(value)
@@ -216,6 +244,26 @@ class Board:
 
         return None
 
+    def move_selection(self, dr, dc):
+        """Move current selection by dr,dc (delta row, delta col).
+        Wraps within 0..8 and selects the new cell. If no cell selected, selects (0,0).
+        """
+        sel = self.find_selected_cell()
+        if sel:
+            r, c = sel.row, sel.col
+        else:
+            r, c = 0, 0
+
+        nr = (r + dr) % 9
+        nc = (c + dc) % 9
+        # deselect previous
+        if sel:
+            sel.selected = False
+            sel.draw()
+        # select new
+        self.cells[nr][nc].selected = True
+        self.cells[nr][nc].draw()
+
     def get_selected_value(self):
         cell = self.find_selected_cell()
 
@@ -226,4 +274,10 @@ class Board:
             return None
 
     def set_cell_value(self, x, y, value):
+        # set a cell and mark as original (given)
         self.cells[x][y].set_cell_value(value)
+        # mark given if non-zero
+        if value != "0":
+            self.original[x][y] = True
+        else:
+            self.original[x][y] = False
