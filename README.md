@@ -64,5 +64,5 @@ Deletes the `.venv/` folder to free space or reset the environment.
 - `Makefile` – shortcuts: `install`, `run`, `test`, `clean`
 
 ## Author 
-- Alexis Morales
+**Alexis Morales Amaro**  
 University of Florida — B.S. in Computer Science (College of Engineering) 
