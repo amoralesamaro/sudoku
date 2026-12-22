@@ -1,68 +1,53 @@
-# Sudoku Game
+# Sudoku
 
-A classic Sudoku game built with **Python** and **Pygame**.  
-Simple UI, clean code structure, and a solver/generator for puzzles.
+I built this game with three classmates for my first project at the University of Florida. We used Python for the puzzle logic and Pygame for the interactive board.
 
-## Features
-- Generates valid Sudoku boards and removes cells based on difficulty (Easy, Medium, Hard).
-- Backtracking solver for validation and testing.
-- Interactive board:
-  - Click or use arrow keys to select a cell.
-  - Type 1–9 to sketch; **Enter** to confirm; **Delete/Backspace** to clear.
-- Buttons: **Reset**, **Restart**, **Exit**.
-- Win / Game Over screens when the board is full.
+Solve a puzzle yourself or press **S** to let the solver fill the grid. Easy starts with 30 blanks, Medium with 40, and Hard with 50.
 
-## Requirements
-- Python **3.10+** (3.11 recommended)
-- `pygame` (pinned in `requirements.txt`)
+## Try the solver
 
-## Install
+The sample puzzle and test use only the Python standard library.
+
 ```bash
-# clone and enter the project
-git clone <your-repo-url>
-cd Sudoku
-
-# create virtual env and install deps
-make install
+git clone https://github.com/amoralesamaro/sudoku.git
+cd sudoku
+python3 solver.py
+python3 -m unittest discover -s tests -v
 ```
-What this does: creates `.venv/` and installs packages from `requirements.txt`.
 
-## Run
+The [backtracking solver](solver.py) tries digits that fit each cell’s row, column, and 3×3 box. At a dead end, it undoes its last choice and tries the next digit.
+
+The [solver test](tests/test_solver.py) uses Python’s built-in `unittest` module to check that the solver reports success and fills every empty cell. `make test` runs the same test.
+
+## Play the game
+
+On macOS or Linux with Make and Python 3.11 installed, run this command from the repository folder.
+
 ```bash
-make run
+make run PY=python3.11
 ```
-Runs `sudoku.py` using the virtual environment’s Python.
 
-## Test
-```bash
-make test
-```
-Runs any unit tests (e.g., solver/generator) via `pytest`.
+The [Makefile](Makefile) defaults to `python3.12`. The command above selects Python 3.11, creates `.venv`, installs [Pygame](requirements.txt), and starts [the game](sudoku.py). `make clean` removes the virtual environment and cached Python files.
 
-## Clean
-```bash
-make clean
-```
-Deletes the `.venv/` folder to free space or reset the environment.  
+### Controls
 
-## How to Play
-1. Start the game and choose a difficulty.  
-2. Select a cell (mouse or arrows).  
-3. Type a number to sketch → press **Enter** to place it.  
-4. Use **Delete/Backspace** to clear.  
-5. Fill all cells correctly to win.
+| Action | Control |
+| --- | --- |
+| Select a cell | Click it or use the arrow keys |
+| Pencil in a digit | Press 1 through 9 |
+| Confirm the digit | Enter |
+| Clear an entry | Backspace or Delete |
+| Try the solver on the current board | S |
+| Clear your entries | Reset |
+| Choose a new puzzle | Restart |
 
-## File Overview
-- `sudoku.py` – main entry (menus, game loop, end screens)  
-- `board.py` – Board class (grid rendering, selection, validation)  
-- `cell.py` – Cell class (values, sketching, drawing)  
-- `sudoku_generator.py` – official generator (fills values, removes cells)  
-- `generator.py` – alternate simple generator (solve then remove)  
-- `solver.py` – backtracking solver (used by generator/tests)  
-- `constants.py` – sizes, colors, fonts  
-- `requirements.txt` – dependencies  
-- `Makefile` – shortcuts: `install`, `run`, `test`, `clean`
+## Code guide
 
-## Author 
-**Alexis Morales Amaro**  
-University of Florida — B.S. in Computer Science (College of Engineering) 
+- [sudoku_generator.py](sudoku_generator.py) builds the puzzles used in the game.
+- [board.py](board.py) and [cell.py](cell.py) draw the grid and handle input.
+- [generator.py](generator.py) generates puzzles using the solver.
+- [constants.py](constants.py) defines the board dimensions and colors.
+
+## Original project team
+
+Alexis Morales Amaro, Maria Moncada, Grecia Ocando, and Carlos Felipe · University of Florida
