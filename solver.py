@@ -38,7 +38,24 @@ def valid(board: Board, r: int, c: int, num: int) -> bool:
 
 
 def solve(board: Board) -> bool:
-    """Solve board in-place using backtracking. Returns True when solved."""
+    """Reject conflicting clues before searching. Leave invalid grids untouched."""
+    if len(board) != 9 or any(len(row) != 9 for row in board):
+        return False
+    rows, columns, boxes = ([set() for _ in range(9)] for _ in range(3))
+    for r, row in enumerate(board):
+        for c, digit in enumerate(row):
+            if type(digit) is not int or not 0 <= digit <= 9:
+                return False
+            if digit:
+                for group in (rows[r], columns[c], boxes[(r // 3) * 3 + c // 3]):
+                    if digit in group:
+                        return False
+                    group.add(digit)
+    return _search(board)
+
+
+def _search(board: Board) -> bool:
+    """Each recursive placement preserves the validated grid."""
     spot = find_empty(board)
     if not spot:
         return True
@@ -46,7 +63,7 @@ def solve(board: Board) -> bool:
     for num in range(1, 10):
         if valid(board, r, c, num):
             board[r][c] = num
-            if solve(board):
+            if _search(board):
                 return True
             board[r][c] = 0
     return False

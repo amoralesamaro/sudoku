@@ -17,7 +17,7 @@ python3 -m unittest discover -s tests -v
 
 The [backtracking solver](solver.py) tries digits that fit each cell’s row, column, and 3×3 box. At a dead end, it undoes its last choice and tries the next digit.
 
-The [solver test](tests/test_solver.py) uses Python’s built-in `unittest` module to check that the solver reports success and fills every empty cell. `make test` runs the same test.
+The [solver tests](tests/test_solver.py) use Python’s built-in `unittest` module. They check every row, column and box, verify that the starting clues stay in place and cover conflicting or impossible puzzles. `make test` runs the same test.
 
 ## Play the game
 
