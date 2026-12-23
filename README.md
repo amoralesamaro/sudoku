@@ -2,6 +2,8 @@
 
 I built this game with three classmates for my first project at the University of Florida. We used Python for the puzzle logic and Pygame for the interactive board.
 
+The course provided part of the [puzzle generator](sudoku_generator.py). In 2025, I came back to add the [backtracking solver](solver.py) and its tests.
+
 Solve a puzzle yourself or press **S** to let the solver fill the grid. Easy starts with 30 blanks, Medium with 40, and Hard with 50.
 
 ## Try the solver
